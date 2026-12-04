@@ -1,4 +1,0 @@
-# Robots.txt for Aldino Zahri Ramadhan Portfolio
-User-agent: *
-Allow: /
-Sitemap: sitemap.xml
