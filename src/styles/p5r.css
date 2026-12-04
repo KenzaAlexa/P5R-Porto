@@ -1,0 +1,250 @@
+/* ==========================================================================
+   PERSONA 5 ROYAL — FULL GAME ENGINE & ANIME UI DESIGN SYSTEM
+   Authentic Torn Paper Polygons, Slanted Menu Blades, Halftones, Mobile Ready
+   ========================================================================== */
+
+:root,
+[data-theme='phantom'] {
+  --p5-red: #e60012;
+  --p5-red-bright: #ff1e2d;
+  --p5-red-dark: #8c000b;
+  --p5-red-glow: rgba(230, 0, 18, 0.55);
+  --p5-black: #08080a;
+  --p5-charcoal: #121216;
+  --p5-white: #f8f5ee;
+  --p5-gold: #ffe600;
+  --p5-cyan: #00e5ff;
+  --p5-pink: #ff2e93;
+  --p5-ink: #000000;
+}
+
+[data-theme='velvet'] {
+  --p5-red: #1d4ed8;
+  --p5-red-bright: #3b82f6;
+  --p5-red-dark: #1e3a8a;
+  --p5-red-glow: rgba(37, 99, 235, 0.6);
+  --p5-black: #030614;
+  --p5-charcoal: #0a122a;
+  --p5-white: #f2f7ff;
+  --p5-gold: #facc15;
+  --p5-cyan: #38bdf8;
+  --p5-pink: #a855f7;
+  --p5-ink: #01030a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--p5-black);
+  color: var(--p5-white);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--p5-red);
+  color: var(--p5-white);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--p5-black);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--p5-red);
+  border: 1px solid var(--p5-white);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.font-display {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.font-condensed {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.font-mono-p5 {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================================================
+   AUTHENTIC PERSONA 5 JAGGED POLYGONS ("ROBEKAN" & CUTOUTS)
+   ========================================================================== */
+.p5-torn-panel {
+  clip-path: polygon(
+    0% 2.5%, 14% 0%, 28% 2%, 52% 0%, 76% 2.5%, 98% 0%,
+    100% 18%, 98.5% 45%, 100% 72%, 97.5% 98%,
+    82% 100%, 58% 97.5%, 32% 100%, 10% 98%, 0% 100%,
+    1.5% 68%, 0% 36%
+  );
+}
+
+.p5-blade {
+  clip-path: polygon(3% 0%, 100% 5%, 96% 95%, 0% 100%);
+}
+
+.p5-speech-poly {
+  clip-path: polygon(
+    2% 4%, 98% 0%, 100% 82%, 22% 84%, 13% 100%, 14% 84%, 0% 86%
+  );
+}
+
+.p5-halftone-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.4px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.p5-halftone-crimson {
+  background-image: radial-gradient(var(--p5-red) 1.6px, transparent 1.6px);
+  background-size: 11px 11px;
+}
+
+.p5-anime-speedlines {
+  background: repeating-linear-gradient(
+    -15deg,
+    transparent 0 14px,
+    rgba(255, 255, 255, 0.04) 14px 16px,
+    transparent 16px 34px,
+    rgba(230, 0, 18, 0.07) 34px 37px
+  );
+}
+
+.p5-red-stripes {
+  background: repeating-linear-gradient(
+    -35deg,
+    var(--p5-black) 0 14px,
+    var(--p5-red) 14px 28px
+  );
+}
+
+@keyframes p5ScrollStripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 112px 0; }
+}
+
+.p5-stripes-anim {
+  animation: p5ScrollStripes 2.6s linear infinite;
+}
+
+/* ==========================================================================
+   P5R COMMAND BUTTONS
+   ========================================================================== */
+.p5-cmd-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  font-family: 'Anton', sans-serif;
+  font-size: 1.02rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: var(--p5-red);
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(4% 0%, 100% 7%, 96% 96%, 0% 91%);
+  filter: drop-shadow(5px 5px 0 #000) drop-shadow(-2px -2px 0 #fff);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, color 0.14s ease;
+}
+
+.p5-cmd-btn:hover {
+  background: var(--p5-white);
+  color: var(--p5-black);
+  transform: scale(1.05) rotate(-1.2deg);
+  filter: drop-shadow(7px 7px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #000);
+}
+
+.p5-cmd-btn:active {
+  transform: scale(0.95);
+}
+
+.p5-cmd-btn-black {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  filter: drop-shadow(5px 5px 0 var(--p5-red)) drop-shadow(2px 2px 0 #fff);
+}
+
+.p5-cmd-btn-black:hover {
+  background: var(--p5-gold);
+  color: var(--p5-black);
+  filter: drop-shadow(7px 7px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #000);
+}
+
+/* ==========================================================================
+   FULL-SCREEN GAME SHELL LAYOUT + MOBILE COMPATIBILITY
+   ========================================================================== */
+.p5-game-viewport {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  overflow-x: hidden;
+}
+
+.p5-stage-workspace {
+  position: relative;
+  flex: 1;
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 102px 26px 80px 26px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 1020px) {
+  .p5-stage-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 86px 14px 102px 14px;
+    gap: 16px;
+  }
+}
+
+/* Orbit tech badges responsive tuning */
+.p5-orbit-badge {
+  position: absolute;
+  transform: translateZ(52px);
+  z-index: 20;
+}
+
+@media (max-width: 640px) {
+  .p5-orbit-badge {
+    transform: translateZ(34px) scale(0.88);
+  }
+}
+
+@media (pointer: fine) {
+  body.p5-custom-cursor-active,
+  body.p5-custom-cursor-active a,
+  body.p5-custom-cursor-active button {
+    cursor: none !important;
+  }
+}
