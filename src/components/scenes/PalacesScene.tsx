@@ -38,14 +38,14 @@ export const PalacesScene: React.FC = () => {
             transform: 'skewX(-10deg)',
           }}
         >
-          ★ 3 PRODUCTION BUILDS
+          ★ PRODUCTION PROJECTS &amp; REPOS
         </span>
       </div>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 275px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 285px), 1fr))',
           gap: '24px',
         }}
       >
@@ -64,6 +64,7 @@ export const PalacesScene: React.FC = () => {
               gap: '12px',
             }}
           >
+            {/* Header Strip */}
             <div
               className="font-mono-p5"
               style={{
@@ -77,10 +78,11 @@ export const PalacesScene: React.FC = () => {
                 transform: 'skewX(-6deg)',
               }}
             >
-              <span>{project.codeName}</span>
+              <span>{project.codeName} • {project.badge}</span>
               <span style={{ color: 'var(--p5-gold)' }}>{project.securityLevel}</span>
             </div>
 
+            {/* Clean Unobstructed Thumbnail (NO badge overlapping "Indonesia Travel"!) */}
             <div
               onClick={project.hasVideoReel ? openReel : undefined}
               style={{
@@ -102,29 +104,13 @@ export const PalacesScene: React.FC = () => {
                 }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
-              <div
-                className="font-display"
-                style={{
-                  position: 'absolute',
-                  top: 10,
-                  left: 10,
-                  background: '#08080A',
-                  color: 'var(--p5-gold)',
-                  border: '1.5px solid #FFF',
-                  padding: '3px 10px',
-                  fontSize: '0.78rem',
-                  transform: 'skewX(-10deg)',
-                }}
-              >
-                {project.badge}
-              </div>
 
               {project.hasVideoReel && (
                 <div
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'rgba(0,0,0,0.34)',
+                    background: 'rgba(0,0,0,0.3)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -148,6 +134,7 @@ export const PalacesScene: React.FC = () => {
               )}
             </div>
 
+            {/* Tech Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
               {project.tags.map((t) => (
                 <span
@@ -175,28 +162,63 @@ export const PalacesScene: React.FC = () => {
             <h3 className="font-display" style={{ fontSize: '1.42rem' }}>
               {project.title}
             </h3>
-            <p style={{ fontSize: '0.88rem', color: '#D1D5DB', lineHeight: 1.55, flex: 1 }}>
+            <p style={{ fontSize: '0.88rem', color: '#D1D5DB', lineHeight: 1.55 }}>
               {project.description}
             </p>
 
-            {project.hasVideoReel ? (
-              <button onClick={openReel} className="p5-cmd-btn" style={{ width: '100%' }}>
-                <Film size={16} />
-                <span>WATCH 4K VFX REEL ▶</span>
-              </button>
-            ) : (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => p5Audio.playMenuSelect()}
-                className="p5-cmd-btn"
-                style={{ width: '100%' }}
-              >
-                <span>OPEN LIVE PREVIEW</span>
-                <ExternalLink size={16} />
-              </a>
-            )}
+            {/* Technical Architecture & Problem Solved Breakdown (Backend Engineer Proof!) */}
+            <div
+              style={{
+                background: '#111218',
+                borderLeft: '3.5px solid var(--p5-red)',
+                padding: '10px 12px',
+                fontSize: '0.76rem',
+                lineHeight: 1.5,
+                flex: 1,
+              }}
+              className="font-mono-p5"
+            >
+              <div style={{ color: 'var(--p5-gold)', fontWeight: 800, marginBottom: 3 }}>
+                STACK: {project.architecture}
+              </div>
+              <div style={{ color: '#D1D5DB' }}>{project.solvedProblem}</div>
+            </div>
+
+            {/* Action Buttons: Live Preview / Video + GitHub Repo */}
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '4px' }}>
+              {project.hasVideoReel ? (
+                <button onClick={openReel} className="p5-cmd-btn" style={{ flex: 1 }}>
+                  <Film size={16} />
+                  <span>WATCH 4K VFX REEL ▶</span>
+                </button>
+              ) : (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => p5Audio.playMenuSelect()}
+                  className="p5-cmd-btn"
+                  style={{ flex: 1, padding: '10px 14px', fontSize: '0.88rem' }}
+                >
+                  <span>LIVE PREVIEW</span>
+                  <ExternalLink size={15} />
+                </a>
+              )}
+
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => p5Audio.playMenuSelect()}
+                  className="p5-cmd-btn p5-cmd-btn-black"
+                  style={{ padding: '10px 14px', fontSize: '0.86rem' }}
+                >
+                  <img src="assets/icons/github.svg" alt="GitHub" width={16} height={16} className="p5-social-icon" />
+                  <span>REPO</span>
+                </a>
+              )}
+            </div>
           </motion.div>
         ))}
       </div>

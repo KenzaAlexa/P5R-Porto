@@ -59,9 +59,10 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 240, damping: 20 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), { stiffness: 240, damping: 20 });
 
-  const cx = 135;
-  const cy = 135;
-  const maxR = 90;
+  // Generous viewBox & larger label radius for crisp readable pentagon labels
+  const cx = 175;
+  const cy = 155;
+  const maxR = 94;
   const pt = (i: number, ratio: number) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
     return { x: cx + Math.cos(a) * maxR * ratio, y: cy + Math.sin(a) * maxR * ratio };
@@ -76,18 +77,18 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: '34px' }}
     >
-      {/* ZONE 1: BIG BOLD P5R STAGE (Unboxed giant typography + Crisp dark strips behind body) */}
+      {/* ZONE 1: HERO STAGE */}
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
           gap: '34px',
           alignItems: 'center',
         }}
       >
-        {/* LEFT: Big Hero Headline + Comic Strips + Dialogue Box */}
+        {/* LEFT: Big Hero Headline + Solid Bio + Real Featured Build Screenshot Spotlight */}
         <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <P5StarBurstSVG size={28} fill="var(--p5-gold)" stroke="#000" />
@@ -113,7 +114,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
           <h1
             className="font-display"
             style={{
-              fontSize: 'clamp(1.85rem, 3.4vw, 3.25rem)',
+              fontSize: 'clamp(1.85rem, 3.4vw, 3.2rem)',
               lineHeight: 1.02,
               color: '#FFF',
               textShadow: '4px 4px 0 var(--p5-red), 7px 7px 0 #000',
@@ -151,20 +152,20 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
           {/* Crisp Opaque Black Panel Behind Bio */}
           <div
             style={{
-              background: 'rgba(8, 8, 11, 0.94)',
+              background: 'rgba(8, 8, 11, 0.96)',
               border: '3px solid #FFFFFF',
               boxShadow: '6px 6px 0 var(--p5-red)',
-              padding: '14px 18px',
-              maxWidth: '580px',
+              padding: '15px 18px',
+              maxWidth: '600px',
             }}
           >
-            <p style={{ color: '#F3F4F6', fontSize: '0.98rem', lineHeight: 1.65 }}>
+            <p style={{ color: '#F3F4F6', fontSize: 'clamp(0.92rem, 1.1vw, 1.04rem)', lineHeight: 1.65 }}>
               {PROFILE.summary}
             </p>
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '4px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '2px' }}>
             <button onClick={() => onNavigate('calling')} className="p5-cmd-btn">
               <span>CONTACT ME</span>
               <ArrowRight size={17} />
@@ -180,36 +181,41 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
             </button>
           </div>
 
-          {/* Interactive P5 Dialogue Box with Ren Amamiya Side-Profile Cutout! */}
+          {/* Featured Build Spotlight — Uses REAL PROJECT SCREENSHOT instead of Joker! */}
           <div
             style={{
-              marginTop: '10px',
+              marginTop: '6px',
               position: 'relative',
-              background: '#08080A',
+              background: 'rgba(8, 8, 11, 0.96)',
               border: '3.5px solid #FFFFFF',
               boxShadow: '7px 7px 0 var(--p5-red), 11px 11px 0 #000',
               padding: '16px 18px',
-              maxWidth: '580px',
+              maxWidth: '600px',
               display: 'flex',
-              gap: '14px',
+              flexWrap: 'wrap',
+              gap: '16px',
               alignItems: 'center',
             }}
           >
-            <img
-              src="assets/images/joker-dialogue.png"
-              alt="Ren Amamiya"
-              className="p5-hide-sm"
+            <div
               style={{
-                width: 68,
-                height: 88,
-                objectFit: 'contain',
-                background: 'var(--p5-red)',
-                border: '2px solid #FFF',
+                width: '126px',
+                height: '86px',
+                border: '2.5px solid #FFF',
+                boxShadow: '4px 4px 0 var(--p5-red)',
+                overflow: 'hidden',
                 flexShrink: 0,
+                background: '#000',
               }}
-            />
+            >
+              <img
+                src={featuredSpot.image}
+                alt={featuredSpot.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </div>
 
-            <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ flex: '1 1 220px', minWidth: 0 }}>
               <div
                 style={{
                   display: 'flex',
@@ -221,12 +227,12 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 }}
               >
                 <span
-                  className="font-p5-menu"
+                  className="font-display"
                   style={{
                     background: 'var(--p5-gold)',
                     color: '#000',
                     padding: '2px 10px',
-                    fontSize: '0.88rem',
+                    fontSize: '0.84rem',
                     transform: 'skewX(-10deg)',
                   }}
                 >
@@ -260,36 +266,38 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
               <div className="font-display" style={{ fontSize: '1.22rem', color: '#FFF' }}>
                 {featuredSpot.title}
               </div>
-              <p style={{ fontSize: '0.85rem', color: '#D1D5DB', lineHeight: 1.5, margin: '4px 0 10px' }}>
+              <p style={{ fontSize: '0.84rem', color: '#D1D5DB', lineHeight: 1.5, margin: '4px 0 10px' }}>
                 {featuredSpot.description}
               </p>
 
-              {featuredSpot.liveUrl ? (
-                <a
-                  href={featuredSpot.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => p5Audio.playMenuSelect()}
-                  className="p5-cmd-btn"
-                  style={{ padding: '7px 14px', fontSize: '0.8rem' }}
-                >
-                  <span>OPEN LIVE SITE</span>
-                  <ExternalLink size={14} />
-                </a>
-              ) : (
-                <button
-                  onClick={() => onNavigate('palaces')}
-                  className="p5-cmd-btn"
-                  style={{ padding: '7px 14px', fontSize: '0.8rem' }}
-                >
-                  <span>WATCH IN PALACES ▶</span>
-                </button>
-              )}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {featuredSpot.liveUrl ? (
+                  <a
+                    href={featuredSpot.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => p5Audio.playMenuSelect()}
+                    className="p5-cmd-btn"
+                    style={{ padding: '7px 14px', fontSize: '0.8rem' }}
+                  >
+                    <span>OPEN LIVE SITE</span>
+                    <ExternalLink size={14} />
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => onNavigate('palaces')}
+                    className="p5-cmd-btn"
+                    style={{ padding: '7px 14px', fontSize: '0.8rem' }}
+                  >
+                    <span>WATCH IN PALACES ▶</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* RIGHT: Giant Wild Card + Real 3D Ren Amamiya (Joker) Interactive Stage! */}
+        {/* RIGHT: Giant Wild Card + 3D Ren Amamiya Stage + Core Stack Pills */}
         <div
           onMouseMove={(e) => {
             if (isFlipped) return;
@@ -350,7 +358,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 }}
               >
                 <div
-                  className="font-p5-menu"
+                  className="font-display"
                   style={{
                     background: '#08080A',
                     color: '#FFF',
@@ -399,7 +407,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 </div>
               </div>
 
-              {/* Back Face: TRUE 3D INTERACTIVE REN AMAMIYA / JOKER WEBGL STAGE! */}
+              {/* Back Face: Interactive 3D Ren Amamiya / Joker Stage */}
               <div
                 style={{
                   position: 'absolute',
@@ -415,7 +423,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 }}
               >
                 <div
-                  className="font-p5-menu"
+                  className="font-display"
                   style={{
                     background: 'var(--p5-gold)',
                     color: '#000',
@@ -448,7 +456,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
             <span>{isFlipped ? 'RETURN TO REAL FORM' : 'SUMMON 3D JOKER (REN AMAMIYA)'}</span>
           </button>
 
-          {/* Clean Core Stack Row */}
+          {/* Official Brand Logo Core Stack Row */}
           <div
             style={{
               display: 'flex',
@@ -483,86 +491,22 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
               </motion.div>
             ))}
           </div>
-
-          {/* Image 4 Style Battle Command Wedges */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(2, minmax(136px, 1fr))',
-              gap: '10px',
-              width: 'min(380px, 100%)',
-            }}
-          >
-            {[
-              { sym: '△', label: 'PERSONA', jp: 'スキルを見る', color: '#22C55E', target: 'persona' as SceneId },
-              { sym: '□', label: 'PALACES', jp: 'パレスへ', color: '#EC4899', target: 'palaces' as SceneId },
-              { sym: '○', label: 'ORACLE', jp: 'ナビを起動', color: '#E60012', target: 'oracle' as SceneId },
-              { sym: '✕', label: 'CALLING', jp: '予告状を送る', color: '#38BDF8', target: 'calling' as SceneId },
-            ].map((cmd, idx) => (
-              <motion.button
-                key={cmd.label}
-                onClick={() => onNavigate(cmd.target)}
-                onMouseEnter={() => p5Audio.playHoverTick(680 + idx * 45)}
-                whileHover={{ scale: 1.06, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                style={{
-                  background: '#08080A',
-                  color: '#FFFFFF',
-                  border: '2.5px solid #FFFFFF',
-                  boxShadow: '5px 5px 0 var(--p5-red)',
-                  padding: '8px 12px',
-                  transform: idx % 2 === 0 ? 'skewX(-10deg) rotate(-2deg)' : 'skewX(-10deg) rotate(2deg)',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  textAlign: 'left',
-                }}
-              >
-                <span
-                  style={{
-                    width: 24,
-                    height: 24,
-                    borderRadius: '50%',
-                    border: `2px solid ${cmd.color}`,
-                    color: cmd.color,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '0.78rem',
-                    fontWeight: 900,
-                    flexShrink: 0,
-                  }}
-                >
-                  {cmd.sym}
-                </span>
-                <div>
-                  <div className="font-p5-menu" style={{ fontSize: '1.02rem', lineHeight: 1 }}>
-                    {cmd.label}
-                  </div>
-                  <div className="font-mono-p5" style={{ fontSize: '0.58rem', color: 'var(--p5-gold)' }}>
-                    {cmd.jp}
-                  </div>
-                </div>
-              </motion.button>
-            ))}
-          </div>
         </div>
       </div>
 
-      {/* ZONE 2: GROUNDED SUMMARY + SOCIAL STATS STAR */}
+      {/* ZONE 2: P5 SOCIAL STATS STAR (Crisp Readable Labels!) + SYMMETRIC 2x2 FACTUAL SUMMARY */}
       <div
         className="p5-solid-card"
         style={{
-          padding: 'clamp(20px, 3.5vw, 30px)',
+          padding: 'clamp(20px, 3.5vw, 32px)',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '28px',
           alignItems: 'center',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <svg viewBox="0 0 270 270" width="195" style={{ overflow: 'visible', maxWidth: '100%' }}>
+          <svg viewBox="0 0 350 310" width="250" style={{ overflow: 'visible', maxWidth: '100%' }}>
             <polygon points={outerPts} fill="#08080A" stroke="#FFFFFF" strokeWidth="2.5" />
             <polygon points={midPts} fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="4 4" />
             <motion.polygon
@@ -577,7 +521,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
             />
             {SOCIAL_STATS.map((s, i) => {
               const p = pt(i, s.value / 100);
-              const lp = pt(i, 1.25);
+              const lp = pt(i, 1.32);
               return (
                 <g key={s.label}>
                   <circle cx={p.x} cy={p.y} r={hoveredStat === i ? 7 : 5} fill="var(--p5-gold)" stroke="#000" strokeWidth="2" />
@@ -586,8 +530,15 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                     y={lp.y}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill={hoveredStat === i ? 'var(--p5-gold)' : '#FFF'}
-                    style={{ fontFamily: "'Anton', sans-serif", fontSize: '11px' }}
+                    fill={hoveredStat === i ? 'var(--p5-gold)' : '#FFFFFF'}
+                    stroke="#000000"
+                    strokeWidth="4"
+                    style={{
+                      paintOrder: 'stroke',
+                      fontFamily: "'Anton', sans-serif",
+                      fontSize: '15px',
+                      letterSpacing: '0.05em',
+                    }}
                   >
                     {s.label.toUpperCase()}
                   </text>
@@ -608,9 +559,9 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 className="font-mono-p5"
                 style={{
                   background: hoveredStat === i ? 'var(--p5-red)' : '#121218',
-                  border: '1.5px solid rgba(255,255,255,0.25)',
+                  border: '1.5px solid rgba(255,255,255,0.28)',
                   padding: '6px 12px',
-                  fontSize: '0.74rem',
+                  fontSize: '0.76rem',
                   display: 'flex',
                   justifyContent: 'space-between',
                   transform: 'skewX(-6deg)',
@@ -624,32 +575,27 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))',
-            gap: '12px',
-          }}
-        >
+        {/* Symmetric 2x2 Grounded Cards (Zero orphan card gap!) */}
+        <div className="p5-highlights-grid">
           {GROUNDED_HIGHLIGHTS.map((item, idx) => (
             <motion.div
               key={item.id}
               whileHover={{ scale: 1.04, y: -3 }}
               style={{
                 background: idx % 2 === 0 ? 'var(--p5-red)' : '#121218',
-                border: '2px solid #FFFFFF',
-                boxShadow: '4px 4px 0 #000',
-                padding: '13px 14px',
-                transform: 'skewX(-6deg)',
+                border: '2.5px solid #FFFFFF',
+                boxShadow: '5px 5px 0 #000',
+                padding: '15px 16px',
+                transform: 'skewX(-5deg)',
               }}
             >
-              <div className="font-mono-p5" style={{ fontSize: '0.64rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
+              <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
                 ★ {item.label}
               </div>
-              <div className="font-display" style={{ fontSize: '1.22rem', color: '#FFF', marginTop: 4 }}>
+              <div className="font-display" style={{ fontSize: '1.3rem', color: '#FFF', marginTop: 4 }}>
                 {item.value}
               </div>
-              <div className="font-mono-p5" style={{ fontSize: '0.66rem', color: '#E5E7EB', marginTop: 2 }}>
+              <div className="font-mono-p5" style={{ fontSize: '0.7rem', color: '#E5E7EB', marginTop: 3 }}>
                 {item.detail}
               </div>
             </motion.div>

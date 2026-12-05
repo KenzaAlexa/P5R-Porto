@@ -5,7 +5,6 @@ import { GAME_SCENES, SceneId } from '../data/portfolioData';
 import { p5Audio } from '../utils/p5Audio';
 import { P5NeonPrismSVG } from './P5AssetsSVG';
 
-/** Authentic Image 2 Comic Menu Lettering (mixed letter tilt & scale inside tight ink outline) */
 const P5ComicWord: React.FC<{
   text: string;
   highlighted?: boolean;
@@ -124,7 +123,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               <span
                 className="font-display"
                 style={{
-                  fontSize: 'clamp(1.75rem, 3.8vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 3.6vw, 2.3rem)',
                   color: '#FFFFFF',
                   WebkitTextStroke: '2px #000',
                   textShadow: '4px 4px 0 #000',
@@ -137,7 +136,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               <span
                 className="font-display"
                 style={{
-                  fontSize: 'clamp(1.9rem, 4vw, 2.5rem)',
+                  fontSize: 'clamp(1.75rem, 3.8vw, 2.5rem)',
                   color: 'var(--p5-red)',
                   WebkitTextStroke: '1.5px #FFF',
                   margin: '0 2px',
@@ -150,7 +149,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               <span
                 className="font-display"
                 style={{
-                  fontSize: 'clamp(1.75rem, 3.8vw, 2.3rem)',
+                  fontSize: 'clamp(1.6rem, 3.6vw, 2.3rem)',
                   color: '#FFFFFF',
                   WebkitTextStroke: '2px #000',
                   textShadow: '4px 4px 0 var(--p5-red)',
@@ -189,7 +188,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                 border: '2px solid #FFFFFF',
                 boxShadow: '4px 4px 0 var(--p5-red)',
                 padding: '1px 10px',
-                fontSize: '0.78rem',
+                fontSize: '0.76rem',
                 letterSpacing: '0.08em',
                 transform: 'skewX(-12deg) rotate(-3deg)',
               }}
@@ -221,7 +220,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
           </motion.div>
         </motion.div>
 
-        {/* TOP-RIGHT: Action Controls */}
+        {/* TOP-RIGHT: Clean Action Controls (Hidden clutter on tiny phones, BGM moved inside drawer on mobile!) */}
         <div
           style={{
             pointerEvents: 'auto',
@@ -246,20 +245,20 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               p5Audio.playMenuSelect();
               onToggleTheme();
             }}
-            className="p5-cmd-btn p5-cmd-btn-black p5-hud-btn"
+            className="p5-cmd-btn p5-cmd-btn-black p5-hud-btn p5-hide-sm"
             title="Switch Phantom Crimson / Velvet Room Mode"
           >
             <Sparkles size={15} color="var(--p5-gold)" />
-            <span className="p5-hide-sm">{theme === 'phantom' ? 'PHANTOM' : 'VELVET'}</span>
+            <span>{theme === 'phantom' ? 'PHANTOM' : 'VELVET'}</span>
           </button>
 
           <button
             onClick={onToggleBGM}
-            className={`p5-cmd-btn p5-hud-btn ${bgmOn ? '' : 'p5-cmd-btn-black'}`}
+            className={`p5-cmd-btn p5-hud-btn p5-hide-sm ${bgmOn ? '' : 'p5-cmd-btn-black'}`}
             title="Toggle Persona 5 Royal Background Music"
           >
             <Music size={15} />
-            <span className="p5-hide-sm">{bgmOn ? 'BGM:ON' : 'BGM'}</span>
+            <span>{bgmOn ? 'BGM:ON' : 'BGM'}</span>
           </button>
 
           <button
@@ -277,61 +276,19 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
           <button
             onClick={() => {
               p5Audio.playMenuSelect();
-              setMobileMenu((m) => !m);
+              setMobileMenu(true);
             }}
-            className="p5-mobile-nav-btn p5-cmd-btn"
-            style={{ padding: '7px 10px' }}
+            className="p5-mobile-nav-btn p5-cmd-btn p5-hud-btn"
             aria-label="Open Game Menu"
+            style={{ gap: '6px' }}
           >
-            {mobileMenu ? <X size={17} /> : <Menu size={17} />}
+            <Menu size={17} />
+            <span>MENU</span>
           </button>
         </div>
       </header>
 
-      {/* STICKY MOBILE BOTTOM DOCK */}
-      <nav
-        aria-label="Mobile Scene Navigation"
-        className="p5-mobile-bottom-dock"
-        style={{
-          position: 'fixed',
-          bottom: 0,
-          left: 0,
-          right: 0,
-          zIndex: 4950,
-          background: 'rgba(8, 8, 10, 0.97)',
-          borderTop: '3px solid var(--p5-red)',
-          padding: '8px 6px calc(8px + env(safe-area-inset-bottom, 0px))',
-          justifyContent: 'space-around',
-          alignItems: 'center',
-          gap: '4px',
-        }}
-      >
-        {GAME_SCENES.map((s) => {
-          const isActive = activeScene === s.id;
-          return (
-            <button
-              key={s.id}
-              onClick={() => onSelectScene(s.id)}
-              className="font-display"
-              style={{
-                flex: 1,
-                border: isActive ? '2px solid #FFF' : '1px solid #333',
-                background: isActive ? 'var(--p5-red)' : '#14141A',
-                color: isActive ? '#FFF' : '#D1D5DB',
-                padding: '7px 3px',
-                fontSize: '0.72rem',
-                letterSpacing: '0.03em',
-                transform: 'skewX(-6deg)',
-                cursor: 'pointer',
-              }}
-            >
-              {s.shortLabel}
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* MOBILE FULLSCREEN PAUSE MENU — EXACT IMAGE 2 PERSONA 5 ROYAL DESIGN!! */}
+      {/* MOBILE FULLSCREEN PAUSE MENU (zIndex: 5200 ABOVE header -> ZERO double X button!) */}
       <AnimatePresence>
         {mobileMenu && (
           <motion.div
@@ -342,16 +299,16 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
             style={{
               position: 'fixed',
               inset: 0,
-              zIndex: 4980,
+              zIndex: 5200,
               background: '#08080A',
               overflow: 'hidden',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
-              padding: '76px 18px 24px',
+              padding: '22px 18px 26px',
             }}
           >
-            {/* Left Crimson Glow + Right High-Contrast B&W Starburst Zebra Wallpaper (Image 2!) */}
+            {/* Crimson Glow + Swirling Starburst Wallpaper */}
             <div
               style={{
                 position: 'absolute',
@@ -388,7 +345,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               </g>
             </svg>
 
-            {/* Joker Comic Silhouette Overlay on Right Side (Image 2!) */}
+            {/* Joker Comic Silhouette */}
             <img
               src="assets/images/joker-chain.png"
               alt="Joker Silhouette"
@@ -405,7 +362,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               }}
             />
 
-            {/* Top-Right Image 2 Comic Speech Cutouts ("LIKE THAT", "COMMAND SELECT", "01") */}
+            {/* Top Header Row — Single X Close Button + Purposeful Badge */}
             <div
               style={{
                 position: 'relative',
@@ -424,13 +381,13 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                     color: '#08080A',
                     border: '3px solid #000',
                     padding: '2px 12px',
-                    fontSize: '1.05rem',
-                    transform: 'rotate(-6deg)',
+                    fontSize: '0.96rem',
+                    transform: 'rotate(-5deg)',
                     boxShadow: '4px 4px 0 #000',
                     alignSelf: 'flex-start',
                   }}
                 >
-                  LIKE THAT
+                  ALDINO PORTFOLIO
                 </div>
                 <div
                   style={{
@@ -438,7 +395,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                     color: '#FFFFFF',
                     border: '3px solid #FFF',
                     padding: '4px 12px',
-                    transform: 'rotate(3deg)',
+                    transform: 'rotate(2deg)',
                     boxShadow: '5px 5px 0 var(--p5-red)',
                   }}
                 >
@@ -451,11 +408,11 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div
                   className="font-display"
                   style={{
-                    fontSize: '3rem',
+                    fontSize: '2.6rem',
                     lineHeight: 0.85,
                     color: '#FFFFFF',
                     WebkitTextStroke: '3px #000',
@@ -466,17 +423,20 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                   01
                 </div>
                 <button
-                  onClick={() => setMobileMenu(false)}
+                  onClick={() => {
+                    p5Audio.playMenuSelect();
+                    setMobileMenu(false);
+                  }}
                   className="p5-cmd-btn"
-                  style={{ padding: '8px 11px' }}
+                  style={{ padding: '9px 12px' }}
                   aria-label="Close Menu"
                 >
-                  <X size={18} />
+                  <X size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Center: Authentic Image 2 Hugged-Black-Polygon Staggered Comic Menu Items */}
+            {/* Center: Staggered Hugged Comic Menu Words */}
             <div
               style={{
                 position: 'relative',
@@ -557,7 +517,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               })}
             </div>
 
-            {/* Bottom Image 2 Giant "COMMAND" Footer Strip */}
+            {/* Bottom Controls inside Mobile Menu (BGM + Theme Switch + COMMAND Label) */}
             <div
               style={{
                 position: 'relative',
@@ -566,33 +526,40 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                 alignItems: 'flex-end',
                 justifyContent: 'space-between',
                 gap: '10px',
+                flexWrap: 'wrap',
               }}
             >
-              <div
-                className="font-mono-p5"
-                style={{
-                  background: '#08080A',
-                  color: '#FFFFFF',
-                  border: '2px solid #FFF',
-                  padding: '4px 10px',
-                  fontSize: '0.88rem',
-                  fontWeight: 800,
-                  transform: 'rotate(-5deg)',
-                }}
-              >
-                ★ 2026
+              <div style={{ display: 'flex', gap: '8px' }}>
+                <button
+                  onClick={onToggleBGM}
+                  className={`p5-cmd-btn ${bgmOn ? '' : 'p5-cmd-btn-black'}`}
+                  style={{ padding: '7px 12px', fontSize: '0.82rem' }}
+                >
+                  <Music size={14} />
+                  <span>{bgmOn ? 'BGM ON' : 'BGM OFF'}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    p5Audio.playMenuSelect();
+                    onToggleTheme();
+                  }}
+                  className="p5-cmd-btn p5-cmd-btn-black"
+                  style={{ padding: '7px 12px', fontSize: '0.82rem' }}
+                >
+                  <Sparkles size={14} color="var(--p5-gold)" />
+                  <span>{theme === 'phantom' ? 'PHANTOM' : 'VELVET'}</span>
+                </button>
               </div>
 
               <div style={{ textAlign: 'right', transform: 'rotate(-4deg)' }}>
                 <div
                   className="font-display"
                   style={{
-                    fontSize: '2.4rem',
+                    fontSize: '2.2rem',
                     lineHeight: 0.85,
                     color: '#FFFFFF',
                     WebkitTextStroke: '3px #000',
                     textShadow: '5px 5px 0 var(--p5-red)',
-                    letterSpacing: '0.04em',
                   }}
                 >
                   COMMAND
@@ -620,10 +587,8 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
 
       <style>{`
         .p5-mobile-nav-btn { display: none; }
-        .p5-mobile-bottom-dock { display: none; }
         @media (max-width: 1020px) {
           .p5-mobile-nav-btn { display: inline-flex !important; }
-          .p5-mobile-bottom-dock { display: flex !important; }
           .p5-desktop-sidebar { display: none !important; }
         }
         @media (max-width: 780px) {
@@ -637,7 +602,6 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
   );
 };
 
-/** Desktop Pause Menu Stack — Proportional Bold P5R Command Menu */
 export const P5MenuSidebar: React.FC<{
   activeScene: SceneId;
   onSelectScene: (s: SceneId) => void;

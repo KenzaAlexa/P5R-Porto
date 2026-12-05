@@ -38,7 +38,6 @@ export const PersonaSkillsScene: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
     >
-      {/* Header + Unbreakable Filter Buttons */}
       <div
         style={{
           display: 'flex',
@@ -67,7 +66,6 @@ export const PersonaSkillsScene: React.FC = () => {
         </div>
       </div>
 
-      {/* P5R Split Equip Screen */}
       <div
         style={{
           display: 'grid',
@@ -76,7 +74,7 @@ export const PersonaSkillsScene: React.FC = () => {
           alignItems: 'start',
         }}
       >
-        {/* LEFT: Inspected Active Persona Card */}
+        {/* LEFT: Inspected Skill Card — Grounded Practical Use Case instead of AI % */}
         <motion.div
           key={selected.id}
           initial={{ opacity: 0, x: -16 }}
@@ -129,21 +127,21 @@ export const PersonaSkillsScene: React.FC = () => {
             {selected.description}
           </p>
 
-          <div style={{ marginBottom: '18px' }}>
-            <div
-              className="font-mono-p5"
-              style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', marginBottom: 6 }}
-            >
-              <span>PROFICIENCY</span>
-              <span style={{ color: 'var(--p5-gold)', fontWeight: 800 }}>{selected.mastery}%</span>
+          {/* Real Production Usage Box (No arbitrary 94% progress bar!) */}
+          <div
+            style={{
+              background: '#121218',
+              border: '2px solid rgba(255,255,255,0.28)',
+              padding: '10px 14px',
+              marginBottom: '18px',
+              transform: 'skewX(-6deg)',
+            }}
+          >
+            <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
+              ★ PRODUCTION USE CASE
             </div>
-            <div style={{ height: 12, background: '#1F2937', transform: 'skewX(-14deg)', padding: 2 }}>
-              <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: `${selected.mastery}%` }}
-                transition={{ duration: 0.45 }}
-                style={{ height: '100%', background: 'linear-gradient(90deg, var(--p5-red), var(--p5-gold))' }}
-              />
+            <div className="font-mono-p5" style={{ fontSize: '0.84rem', color: '#FFF', marginTop: 3 }}>
+              {selected.usageFocus}
             </div>
           </div>
 
@@ -169,7 +167,7 @@ export const PersonaSkillsScene: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT: Interactive Unbreakable Skill Selection Blades */}
+        {/* RIGHT: Skill Selection Slots showing Role Tier (no fake percentages!) */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {filtered.map((skill, idx) => {
             const isSel = selected.id === skill.id;
@@ -231,8 +229,20 @@ export const PersonaSkillsScene: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="font-display" style={{ fontSize: '1.35rem', color: 'var(--p5-gold)', flexShrink: 0, transform: 'skewX(6deg)' }}>
-                  {skill.mastery}%
+                <div
+                  className="font-mono-p5"
+                  style={{
+                    fontSize: '0.68rem',
+                    fontWeight: 800,
+                    color: '#08080A',
+                    background: 'var(--p5-gold)',
+                    padding: '3px 8px',
+                    flexShrink: 0,
+                    transform: 'skewX(6deg)',
+                    border: '1.5px solid #000',
+                  }}
+                >
+                  {skill.tier.split(' ')[0]}
                 </div>
               </motion.button>
             );

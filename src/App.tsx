@@ -237,10 +237,14 @@ export const App: React.FC = () => {
                 )}
               </div>
 
-              {/* Scene Stepper Footer */}
+              {/* Solid Opaque Footer Strip — Never sliced by 3D background chains! */}
               <div
                 style={{
-                  marginTop: '30px',
+                  marginTop: '34px',
+                  background: 'rgba(8, 8, 11, 0.94)',
+                  border: '2.5px solid #FFFFFF',
+                  boxShadow: '6px 6px 0 var(--p5-red)',
+                  padding: '12px 18px',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -248,14 +252,14 @@ export const App: React.FC = () => {
                   gap: '12px',
                 }}
               >
-                <span className="font-mono-p5" style={{ fontSize: '0.74rem', color: '#9CA3AF' }}>
-                  © 2026 ALDINO ZAHRI RAMADHAN • P5 ROYAL ENGINE
+                <span className="font-mono-p5" style={{ fontSize: '0.78rem', color: '#E5E7EB', fontWeight: 600 }}>
+                  © 2026 ALDINO ZAHRI RAMADHAN • BACKEND &amp; VFX PORTFOLIO
                 </span>
 
                 <button
                   onClick={() => switchScene(nextScene.id)}
                   className="p5-cmd-btn"
-                  style={{ padding: '10px 20px', fontSize: '0.92rem' }}
+                  style={{ padding: '9px 18px', fontSize: '0.9rem' }}
                 >
                   <span>NEXT: {nextScene.label} ▸</span>
                 </button>

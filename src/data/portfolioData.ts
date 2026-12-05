@@ -24,7 +24,7 @@ export interface SkillItem {
   element: 'ALMIGHTY' | 'CGI / PSY' | 'CURSE' | 'NUKE' | 'ELEC' | 'BLESS';
   tier: string;
   cost: string;
-  mastery: number;
+  usageFocus: string;
   category: 'backend' | 'vfx' | 'cloud';
   logo: string;
   accentColor: string;
@@ -43,7 +43,10 @@ export interface ProjectItem {
   fallbackImage?: string;
   tags: { label: string; logo?: string }[];
   description: string;
+  architecture: string;
+  solvedProblem: string;
   liveUrl?: string;
+  githubUrl?: string;
   hasVideoReel?: boolean;
   videoSources?: string[];
   vfxBreakdown?: string[];
@@ -119,7 +122,7 @@ export const GROUNDED_HIGHLIGHTS: FactHighlight[] = [
   { id: 'org', label: 'ORGANIZATION', value: 'HMJ MI Polsri', detail: '2024 — Present' },
   { id: 'backend', label: 'CORE BACKEND', value: 'Node.js • Python', detail: 'REST APIs & PHP MVC' },
   { id: 'vfx', label: '3D & MOTION', value: 'After Effects • Blender', detail: 'Compositing & 3D' },
-  { id: 'shipped', label: 'SHIPPED WORK', value: '3 Real Projects', detail: 'Web & Event VFX' },
+  { id: 'shipped', label: 'SHIPPED WORK', value: '3 Live Projects', detail: 'Web & Event VFX' },
 ];
 
 export const SOCIAL_STATS: SocialStat[] = [
@@ -138,7 +141,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'ALMIGHTY',
     tier: 'PRIMARY BACKEND',
     cost: 'REST & WEBSOCKETS',
-    mastery: 94,
+    usageFocus: 'Used in IT-Fest 2026 & Web APIs',
     category: 'backend',
     logo: 'assets/logos/nodejs.svg',
     accentColor: '#539E43',
@@ -153,7 +156,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'ELEC',
     tier: 'DATA & SCRIPTS',
     cost: 'ASYNC WORKERS',
-    mastery: 90,
+    usageFocus: 'Async queues & pipeline scripts',
     category: 'backend',
     logo: 'assets/logos/python.svg',
     accentColor: '#FFD43B',
@@ -168,7 +171,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'CGI / PSY',
     tier: 'MOTION & VFX',
     cost: 'COMPOSITING',
-    mastery: 93,
+    usageFocus: 'POSMI 3D Opener & Event Visuals',
     category: 'vfx',
     logo: 'assets/logos/aftereffects.svg',
     accentColor: '#9999FF',
@@ -183,7 +186,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'NUKE',
     tier: '3D VISUALS',
     cost: 'CYCLES / EEVEE',
-    mastery: 89,
+    usageFocus: '3D Modeling & Event Bumpers',
     category: 'vfx',
     logo: 'assets/logos/blender.svg',
     accentColor: '#EA7600',
@@ -198,7 +201,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'CURSE',
     tier: 'WEB BACKEND',
     cost: 'MVC APPS',
-    mastery: 91,
+    usageFocus: 'Campus Web Systems & REST DB',
     category: 'backend',
     logo: 'assets/logos/php.svg',
     accentColor: '#777BB4',
@@ -213,7 +216,7 @@ export const PERSONA_SKILLS: SkillItem[] = [
     element: 'BLESS',
     tier: 'INFRASTRUCTURE',
     cost: 'CONTAINERS',
-    mastery: 86,
+    usageFocus: 'Nginx Reverse Proxy & Compose',
     category: 'cloud',
     logo: 'assets/logos/docker.svg',
     accentColor: '#2496ED',
@@ -238,8 +241,12 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'Next.js', logo: 'assets/logos/nextjs.svg' },
     ],
     description:
-      'Official platform for IT-Festival 2026 at Politeknik Negeri Sriwijaya, built for student participants to register for national competitions, webinars, and technical workshops.',
+      'Official platform for IT-Festival 2026 at Politeknik Negeri Sriwijaya for national competition registration, webinars, and workshops.',
+    architecture: 'Next.js App Router + Node.js/TypeScript API + Event State Sync',
+    solvedProblem:
+      'Structured competition category routing, real-time countdown timing, and reliable registration endpoints under peak campus traffic.',
     liveUrl: 'https://hmjmi.polsri.ac.id/IT-Fest/',
+    githubUrl: 'https://github.com/KenzaAlexa/it-fest-25',
   },
   {
     id: 'bumper-vfx',
@@ -256,7 +263,10 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'Premiere Pro', logo: 'assets/logos/premierepro.svg' },
     ],
     description:
-      'Opening bumper teaser for POSMI HMJ MI combining 3D modeling in Blender, compositing and particle effects in After Effects, and sound mixing in Premiere Pro.',
+      'Opening bumper teaser for POSMI HMJ MI combining 3D modeling in Blender, compositing in After Effects, and audio mixing in Premiere Pro.',
+    architecture: 'Blender Cycles Multi-Pass Render -> After Effects Compositing -> LUT & Audio Mix',
+    solvedProblem:
+      'Separated 3D metallic text and court reflections into modular render passes to iterate lighting and optical flares rapidly for event deadlines.',
     hasVideoReel: true,
     videoSources: [
       'assets/images/statis.mp4',
@@ -286,8 +296,12 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'JavaScript', logo: 'assets/logos/javascript.svg' },
     ],
     description:
-      'Responsive travel showcase highlighting Indonesian destinations and local culture using clean semantic HTML5, CSS3 layouts, and vanilla JavaScript.',
+      'Responsive travel showcase highlighting Indonesian destinations and local culture using clean semantic HTML5, CSS3, and vanilla JavaScript.',
+    architecture: 'Zero-Dependency Static Architecture (Semantic HTML5 + CSS3 Grid + ES6 DOM)',
+    solvedProblem:
+      'Achieved smooth responsive layouts across mobile and desktop screens without external JS framework overhead.',
     liveUrl: 'https://kenzaalexa.github.io/web-itsfest/#home',
+    githubUrl: 'https://github.com/KenzaAlexa/web-itsfest',
   },
 ];
 

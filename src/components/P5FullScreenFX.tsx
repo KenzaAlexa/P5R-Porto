@@ -43,19 +43,18 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       twinkle: number;
     }
 
-    // Super dense, lush P5R full-screen particle atmosphere!
-    const ambient: AmbientParticle[] = Array.from({ length: 68 }, () => ({
+    const ambient: AmbientParticle[] = Array.from({ length: 64 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      size: 6 + Math.random() * 15,
-      vx: -0.55 - Math.random() * 1.1,
-      vy: -0.35 - Math.random() * 0.85,
+      size: 6 + Math.random() * 14,
+      vx: -0.55 - Math.random() * 1.0,
+      vy: -0.35 - Math.random() * 0.8,
       rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.045,
+      vRot: (Math.random() - 0.5) * 0.04,
       kind:
-        Math.random() > 0.65
+        Math.random() > 0.62
           ? 'star'
-          : Math.random() > 0.5
+          : Math.random() > 0.48
           ? 'flare'
           : Math.random() > 0.45
           ? 'diamond'
@@ -78,20 +77,20 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
 
     const onMouseMove = (e: MouseEvent) => {
       const now = performance.now();
-      if (now - lastTrailTime < 18) return;
+      if (now - lastTrailTime < 20) return;
       lastTrailTime = now;
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < 2; i++) {
         trail.push({
           x: e.clientX + (Math.random() - 0.5) * 10,
           y: e.clientY + (Math.random() - 0.5) * 10,
-          vx: (Math.random() - 0.5) * 2.1,
-          vy: (Math.random() - 0.5) * 2.1 - 0.6,
+          vx: (Math.random() - 0.5) * 2.0,
+          vy: (Math.random() - 0.5) * 2.0 - 0.5,
           life: 1.0,
-          size: 3.5 + Math.random() * 5.5,
+          size: 3.5 + Math.random() * 4.5,
           gold: Math.random() > 0.5,
         });
       }
-      if (trail.length > 85) trail.splice(0, trail.length - 85);
+      if (trail.length > 70) trail.splice(0, trail.length - 70);
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -113,17 +112,16 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       ctx.restore();
     };
 
-    // Image 1 4-point twinkling golden star flare
     const drawDiamondFlare = (x: number, y: number, r: number, alpha: number) => {
       ctx.save();
       ctx.translate(x, y);
       ctx.fillStyle = `rgba(255, 240, 175, ${alpha})`;
       ctx.beginPath();
-      ctx.moveTo(0, -r * 1.8);
-      ctx.quadraticCurveTo(0, 0, r * 1.8, 0);
-      ctx.quadraticCurveTo(0, 0, 0, r * 1.8);
-      ctx.quadraticCurveTo(0, 0, -r * 1.8, 0);
-      ctx.quadraticCurveTo(0, 0, 0, -r * 1.8);
+      ctx.moveTo(0, -r * 1.7);
+      ctx.quadraticCurveTo(0, 0, r * 1.7, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r * 1.7);
+      ctx.quadraticCurveTo(0, 0, -r * 1.7, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r * 1.7);
       ctx.fill();
       ctx.restore();
     };
@@ -137,8 +135,8 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
 
       const palette =
         theme === 'velvet'
-          ? ['rgba(37,99,235,0.42)', 'rgba(250,204,21,0.36)', 'rgba(255,255,255,0.24)']
-          : ['rgba(230,0,18,0.42)', 'rgba(255,230,0,0.34)', 'rgba(255,255,255,0.22)'];
+          ? ['rgba(37,99,235,0.42)', 'rgba(250,204,21,0.34)', 'rgba(255,255,255,0.22)']
+          : ['rgba(230,0,18,0.42)', 'rgba(255,230,0,0.32)', 'rgba(255,255,255,0.2)'];
 
       for (const p of ambient) {
         p.x += p.vx;
@@ -151,8 +149,8 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
         if (p.kind === 'star') {
           drawStar(p.x, p.y, p.size, p.rot, col);
         } else if (p.kind === 'flare') {
-          const alpha = 0.25 + Math.abs(Math.sin(tick + p.twinkle)) * 0.55;
-          drawDiamondFlare(p.x, p.y, p.size * 0.75, alpha);
+          const alpha = 0.22 + Math.abs(Math.sin(tick + p.twinkle)) * 0.5;
+          drawDiamondFlare(p.x, p.y, p.size * 0.72, alpha);
         } else if (p.kind === 'diamond') {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -165,7 +163,7 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
           ctx.translate(p.x, p.y);
           ctx.rotate(-0.34);
           ctx.fillStyle = col;
-          ctx.fillRect(-p.size * 1.7, -1.5, p.size * 3.4, 3);
+          ctx.fillRect(-p.size * 1.6, -1.5, p.size * 3.2, 3);
           ctx.restore();
         }
       }
@@ -174,16 +172,16 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
         const t = trail[i];
         t.x += t.vx;
         t.y += t.vy;
-        t.life -= 0.04;
+        t.life -= 0.042;
         if (t.life <= 0) {
           trail.splice(i, 1);
           continue;
         }
         const col = t.gold
-          ? `rgba(255, 230, 0, ${t.life * 0.9})`
+          ? `rgba(255, 230, 0, ${t.life * 0.85})`
           : theme === 'velvet'
-          ? `rgba(56, 189, 248, ${t.life * 0.9})`
-          : `rgba(230, 0, 18, ${t.life * 0.95})`;
+          ? `rgba(56, 189, 248, ${t.life * 0.85})`
+          : `rgba(230, 0, 18, ${t.life * 0.9})`;
         drawStar(t.x, t.y, t.size * t.life, t.life * 3, col);
       }
     };
@@ -202,124 +200,137 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       const angle = -42 + Math.random() * 84;
       const word = COMIC_WORDS[Math.floor(Math.random() * COMIC_WORDS.length)];
       const sfx = MANGA_SFX[Math.floor(Math.random() * MANGA_SFX.length)];
-      setSlashes((prev) => [...prev.slice(-6), { id, x: e.clientX, y: e.clientY, angle, word, sfx }]);
+      setSlashes((prev) => [...prev.slice(-5), { id, x: e.clientX, y: e.clientY, angle, word, sfx }]);
       setTimeout(() => {
         setSlashes((prev) => prev.filter((s) => s.id !== id));
-      }, 480);
+      }, 460);
     };
     window.addEventListener('mousedown', onDown);
     return () => window.removeEventListener('mousedown', onDown);
   }, []);
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        pointerEvents: 'none',
-        zIndex: 6000,
-        overflow: 'hidden',
-      }}
-      aria-hidden="true"
-    >
+    <>
+      {/* LAYER 1: Ambient Particles & Vignette strictly BEHIND UI Content (z-index: 3 < .p5-game-viewport z-index: 10!) */}
       <div
-        className="p5-vignette-pulse"
         style={{
-          position: 'absolute',
+          position: 'fixed',
           inset: 0,
-          boxShadow:
-            theme === 'velvet'
-              ? 'inset 0 0 110px rgba(29, 78, 216, 0.42)'
-              : 'inset 0 0 110px rgba(230, 0, 18, 0.42)',
+          pointerEvents: 'none',
+          zIndex: 3,
+          overflow: 'hidden',
         }}
-      />
+        aria-hidden="true"
+      >
+        <div
+          className="p5-vignette-pulse"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            boxShadow:
+              theme === 'velvet'
+                ? 'inset 0 0 110px rgba(29, 78, 216, 0.36)'
+                : 'inset 0 0 110px rgba(230, 0, 18, 0.36)',
+          }}
+        />
+        <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0 }} />
+      </div>
 
-      <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0 }} />
-
-      <AnimatePresence>
-        {slashes.map((s) => (
-          <motion.div
-            key={s.id}
-            initial={{ opacity: 1, scale: 0.35 }}
-            animate={{ opacity: 0, scale: 1.5 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            style={{
-              position: 'fixed',
-              left: s.x,
-              top: s.y,
-              translateX: '-50%',
-              translateY: '-50%',
-            }}
-          >
-            {/* Ring Flash */}
-            <div
+      {/* LAYER 2: Transient Click-Impact Slashes ONLY */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          pointerEvents: 'none',
+          zIndex: 6000,
+          overflow: 'hidden',
+        }}
+        aria-hidden="true"
+      >
+        <AnimatePresence>
+          {slashes.map((s) => (
+            <motion.div
+              key={s.id}
+              initial={{ opacity: 1, scale: 0.35 }}
+              animate={{ opacity: 0, scale: 1.45 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.42, ease: 'easeOut' }}
               style={{
-                position: 'absolute',
-                left: -26,
-                top: -26,
-                width: 52,
-                height: 52,
-                borderRadius: '50%',
-                border: '3px solid var(--p5-gold)',
-              }}
-            />
-            <div
-              style={{
-                width: 140,
-                height: 7,
-                background: '#FFFFFF',
-                boxShadow: '0 0 20px var(--p5-red), 0 0 10px var(--p5-gold)',
-                transform: `rotate(${s.angle}deg)`,
-                clipPath: 'polygon(0 50%, 40% 0, 100% 50%, 40% 100%)',
-              }}
-            />
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 16,
-                width: 95,
-                height: 5,
-                background: 'var(--p5-gold)',
-                transform: `rotate(${s.angle + 78}deg)`,
-                clipPath: 'polygon(0 50%, 45% 0, 100% 50%, 45% 100%)',
-              }}
-            />
-            <div
-              className="font-p5-menu"
-              style={{
-                position: 'absolute',
-                top: -36,
-                left: 22,
-                background: 'var(--p5-red)',
-                color: 'var(--p5-gold)',
-                border: '2px solid #000',
-                padding: '1px 8px',
-                fontSize: '0.88rem',
-                transform: 'rotate(-10deg)',
-                boxShadow: '3px 3px 0 #000',
+                position: 'fixed',
+                left: s.x,
+                top: s.y,
+                translateX: '-50%',
+                translateY: '-50%',
               }}
             >
-              {s.word}
-            </div>
-            <div
-              className="font-display"
-              style={{
-                position: 'absolute',
-                bottom: -32,
-                right: 12,
-                color: '#FFFFFF',
-                WebkitTextStroke: '1.5px #000',
-                fontSize: '0.9rem',
-                transform: 'rotate(8deg)',
-              }}
-            >
-              {s.sfx}
-            </div>
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </div>
+              <div
+                style={{
+                  position: 'absolute',
+                  left: -24,
+                  top: -24,
+                  width: 48,
+                  height: 48,
+                  borderRadius: '50%',
+                  border: '3px solid var(--p5-gold)',
+                }}
+              />
+              <div
+                style={{
+                  width: 130,
+                  height: 7,
+                  background: '#FFFFFF',
+                  boxShadow: '0 0 20px var(--p5-red), 0 0 10px var(--p5-gold)',
+                  transform: `rotate(${s.angle}deg)`,
+                  clipPath: 'polygon(0 50%, 40% 0, 100% 50%, 40% 100%)',
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 16,
+                  width: 88,
+                  height: 5,
+                  background: 'var(--p5-gold)',
+                  transform: `rotate(${s.angle + 78}deg)`,
+                  clipPath: 'polygon(0 50%, 45% 0, 100% 50%, 45% 100%)',
+                }}
+              />
+              <div
+                className="font-display"
+                style={{
+                  position: 'absolute',
+                  top: -34,
+                  left: 20,
+                  background: 'var(--p5-red)',
+                  color: 'var(--p5-gold)',
+                  border: '2px solid #000',
+                  padding: '1px 8px',
+                  fontSize: '0.84rem',
+                  transform: 'rotate(-10deg)',
+                  boxShadow: '3px 3px 0 #000',
+                }}
+              >
+                {s.word}
+              </div>
+              <div
+                className="font-display"
+                style={{
+                  position: 'absolute',
+                  bottom: -30,
+                  right: 10,
+                  color: '#FFFFFF',
+                  WebkitTextStroke: '1.5px #000',
+                  fontSize: '0.88rem',
+                  transform: 'rotate(8deg)',
+                }}
+              >
+                {s.sfx}
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+    </>
   );
 };
