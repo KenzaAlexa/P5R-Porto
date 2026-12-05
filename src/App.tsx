@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { P5GlobalSVGDefs } from './components/P5AssetsSVG';
-import { MetaverseScene3D, SceneId } from './components/MetaverseScene3D';
+import { P5GlobalSVGDefs, P5StarburstWallpaper } from './components/P5AssetsSVG';
+import { GAME_SCENES, SceneId } from './data/portfolioData';
+import { MetaverseScene3D } from './components/MetaverseScene3D';
 import { P5Cursor } from './components/P5Cursor';
 import { P5FullScreenFX } from './components/P5FullScreenFX';
 import { P5SceneTearTransition } from './components/P5SceneTearTransition';
 import { P5CutInOverlay, CutInData } from './components/P5CutInOverlay';
 import { P5TitleScreen } from './components/P5TitleScreen';
-import { GAME_SCENES, P5GameHUD, P5MenuSidebar } from './components/P5GameHUD';
+import { P5GameHUD, P5MenuSidebar } from './components/P5GameHUD';
 import { StatusScene } from './components/scenes/StatusScene';
 import { PersonaSkillsScene } from './components/scenes/PersonaSkillsScene';
 import { PalacesScene } from './components/scenes/PalacesScene';
@@ -30,7 +31,7 @@ export const App: React.FC = () => {
   const [cutIn, setCutIn] = useState<CutInData>({
     active: false,
     headline: "IT'S SHOWTIME!",
-    subline: 'LOOKING COOL, ALDINO! // BACKEND & VFX',
+    subline: 'LOOKING COOL, ALDINO!',
     tag: 'ALL-OUT ATTACK',
   });
 
@@ -61,7 +62,7 @@ export const App: React.FC = () => {
   const triggerShowtime = useCallback(
     (
       headline = "IT'S SHOWTIME!",
-      subline = 'LOOKING COOL, ALDINO! // BACKEND & 4K CGI',
+      subline = 'LOOKING COOL, ALDINO! — BACKEND & 3D VFX',
       tag = 'ALL-OUT ATTACK'
     ) => {
       p5Audio.playAllOutCutIn();
@@ -132,7 +133,10 @@ export const App: React.FC = () => {
     <>
       <P5GlobalSVGDefs />
 
-      {/* 1. REAL 3D MODELS + PER-SCENE CAMERA IN THREE.JS */}
+      {/* 0. AUTHENTIC P5 SWIRLING STARBURST WALLPAPER (Images 3 & 4) */}
+      <P5StarburstWallpaper />
+
+      {/* 1. BELOVED 3D CHAINS, 3D TAROT CARDS & 3D PHANTOM MASK IN THREE.JS */}
       <MetaverseScene3D
         theme={theme}
         activeScene={activeScene}
@@ -142,7 +146,7 @@ export const App: React.FC = () => {
       {/* 2. ANIME SPEEDLINES BACKDROP */}
       <div
         className="p5-anime-speedlines"
-        style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 1 }}
+        style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 2 }}
         aria-hidden="true"
       />
 
@@ -168,7 +172,7 @@ export const App: React.FC = () => {
               window.setTimeout(() => {
                 setTearWipe((t) => ({ ...t, active: false }));
                 if (withCutIn) {
-                  triggerShowtime("THE SHOW'S OVER!", 'WELCOME TO ALDINO.OS // P5 ROYAL', 'SHOWTIME ENTRY');
+                  triggerShowtime("THE SHOW'S OVER!", 'WELCOME TO ALDINO PORTFOLIO', 'SHOWTIME ENTRY');
                 }
               }, 580);
             }}

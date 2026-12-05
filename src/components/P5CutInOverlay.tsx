@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { P5StarBurstSVG } from './P5AssetsSVG';
+import { P5CriticalTearStripSVG, P5ShatteredStarSVG, P5StarBurstSVG } from './P5AssetsSVG';
 
 export interface CutInData {
   active: boolean;
@@ -14,13 +14,30 @@ interface P5CutInOverlayProps {
   onClose: () => void;
 }
 
+/**
+ * 2-Phase Persona 5 Royal Showtime / All-Out Attack Sequence:
+ * Phase 1 (0 - 780ms): Critical Eye-Tear Rip + Katakana Manga SFX
+ * Phase 2 (780 - 2800ms): Clean, zero-overlap "THE SHOW'S OVER" Finisher Screen
+ */
 export const P5CutInOverlay: React.FC<P5CutInOverlayProps> = ({ cutIn, onClose }) => {
+  const [phase, setPhase] = useState<'tear' | 'finisher'>('tear');
+
   useEffect(() => {
     if (!cutIn.active) return;
-    const timer = setTimeout(() => {
+    setPhase('tear');
+
+    const tFinisher = window.setTimeout(() => {
+      setPhase('finisher');
+    }, 780);
+
+    const tClose = window.setTimeout(() => {
       onClose();
-    }, 2000);
-    return () => clearTimeout(timer);
+    }, 2800);
+
+    return () => {
+      clearTimeout(tFinisher);
+      clearTimeout(tClose);
+    };
   }, [cutIn.active, cutIn.headline, onClose]);
 
   return (
@@ -31,12 +48,12 @@ export const P5CutInOverlay: React.FC<P5CutInOverlayProps> = ({ cutIn, onClose }
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.15 }}
+          transition={{ duration: 0.14 }}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 9700,
-            background: 'var(--p5-red)',
+            background: phase === 'tear' ? '#08080A' : 'var(--p5-red)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -44,175 +61,197 @@ export const P5CutInOverlay: React.FC<P5CutInOverlayProps> = ({ cutIn, onClose }
             cursor: 'pointer',
           }}
         >
-          {/* Full-Screen All-Out Attack Starburst & Radial Rays */}
-          <motion.div
-            initial={{ scale: 0.2, rotate: -25 }}
-            animate={{ scale: 1.5, rotate: 12 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            style={{
-              position: 'absolute',
-              inset: '-25%',
-              background:
-                'repeating-conic-gradient(from 0deg, rgba(0,0,0,0.85) 0deg 10deg, transparent 10deg 22deg)',
-              opacity: 0.55,
-            }}
-          />
+          {/* PHASE 1: CRITICAL EYE-TEAR STRIPS */}
+          {phase === 'tear' && (
+            <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+              <motion.div
+                initial={{ x: '-100%' }}
+                animate={{ x: '0%' }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                style={{ position: 'absolute', top: '4%', left: '-6%', width: '114%', height: '29vh' }}
+              >
+                <P5CriticalTearStripSVG />
+              </motion.div>
 
-          <div
-            className="p5-halftone-dark"
-            style={{ position: 'absolute', inset: 0, opacity: 0.45 }}
-          />
+              <motion.div
+                initial={{ x: '100%' }}
+                animate={{ x: '0%' }}
+                transition={{ duration: 0.24, ease: 'easeOut', delay: 0.05 }}
+                style={{ position: 'absolute', top: '34%', left: '-6%', width: '114%', height: '32vh', zIndex: 2 }}
+              >
+                <P5CriticalTearStripSVG showPortraitEyes />
+              </motion.div>
 
-          {/* Slanted Black & White Torn Cut-In Banner */}
-          <motion.div
-            initial={{ x: '-110%', skewY: -8 }}
-            animate={{ x: '0%', skewY: -8 }}
-            exit={{ x: '115%', skewY: -8 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-            style={{
-              position: 'relative',
-              width: '115vw',
-              height: 'clamp(250px, 42vh, 390px)',
-              background: '#08080A',
-              borderTop: '10px solid #FFFFFF',
-              borderBottom: '10px solid #FFFFFF',
-              boxShadow: '0 24px 80px #000',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '0 8vw',
-              overflow: 'hidden',
-            }}
-          >
-            {/* Inner Crimson Slash Strip */}
-            <motion.div
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.22, delay: 0.06 }}
-              style={{
-                position: 'absolute',
-                inset: '14% 0',
-                background: 'var(--p5-red)',
-                clipPath: 'polygon(0 8%, 100% 0, 96% 94%, 2% 100%)',
-                transformOrigin: 'left',
-              }}
-            />
+              <motion.div
+                initial={{ x: '-100%' }}
+                animate={{ x: '0%' }}
+                transition={{ duration: 0.22, ease: 'easeOut', delay: 0.1 }}
+                style={{ position: 'absolute', bottom: '4%', left: '-6%', width: '114%', height: '29vh' }}
+              >
+                <P5CriticalTearStripSVG />
+              </motion.div>
+            </div>
+          )}
 
-            {/* Left: Anime Comic-Ink Portrait Cutout */}
-            <motion.div
-              initial={{ x: -200, scale: 1.35 }}
-              animate={{ x: 0, scale: 1.05 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-              style={{
-                position: 'relative',
-                zIndex: 3,
-                width: 'clamp(110px, 24vw, 310px)',
-                height: '125%',
-                background: '#FFFFFF',
-                clipPath: 'polygon(14% 0%, 100% 0%, 82% 100%, 0% 100%)',
-                padding: '6px',
-                flexShrink: 0,
-              }}
-            >
+          {/* PHASE 2: ZERO-OVERLAP FINISHER SCREEN */}
+          {phase === 'finisher' && (
+            <>
+              {/* Lower Black Comic Slash Field */}
               <div
                 style={{
-                  width: '100%',
-                  height: '100%',
-                  clipPath: 'polygon(14% 0%, 100% 0%, 82% 100%, 0% 100%)',
-                  overflow: 'hidden',
-                  position: 'relative',
-                  background: '#000',
+                  position: 'absolute',
+                  inset: 0,
+                  background: '#08080A',
+                  clipPath: 'polygon(0 72%, 100% 54%, 100% 100%, 0 100%)',
+                }}
+              />
+              <div className="p5-halftone-dark" style={{ position: 'absolute', inset: 0, opacity: 0.42 }} />
+
+              {/* Grey Shattered Halftone Star clearly visible in Upper/Left Backdrop */}
+              <motion.div
+                initial={{ scale: 0.4, rotate: -22 }}
+                animate={{ scale: 1, rotate: -8 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                style={{
+                  position: 'absolute',
+                  left: 'clamp(4%, 14vw, 22%)',
+                  top: 'clamp(4%, 12vh, 18%)',
+                  zIndex: 1,
+                  pointerEvents: 'none',
+                  opacity: 0.95,
                 }}
               >
-                <img
-                  src="assets/images/avatar.jpeg"
-                  alt="Aldino All-Out Attack"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center 28%',
-                    filter: 'url(#p5-anime-ink) contrast(1.4)',
-                  }}
-                />
-                {/* Eye Glint Streak */}
-                <motion.div
-                  initial={{ left: '-70%' }}
-                  animate={{ left: '150%' }}
-                  transition={{ duration: 0.5, delay: 0.16 }}
-                  style={{
-                    position: 'absolute',
-                    top: '28%',
-                    width: '90px',
-                    height: '16px',
-                    background: 'var(--p5-gold)',
-                    boxShadow: '0 0 28px var(--p5-gold)',
-                    transform: 'rotate(-14deg)',
-                  }}
-                />
-              </div>
-            </motion.div>
+                <P5ShatteredStarSVG size={360} />
+              </motion.div>
 
-            {/* Right: Giant Finisher Typography + Starbursts */}
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 4,
-                flex: 1,
-                paddingLeft: 'clamp(16px, 3vw, 48px)',
-                transform: 'skewY(8deg)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: 8 }}>
-                <P5StarBurstSVG size={40} fill="var(--p5-gold)" stroke="#000" />
-                <span
-                  className="font-mono-p5"
+              {/* Vertical Left Stamp — Uses writingMode (NEVER overwritten by Motion transform!) */}
+              <motion.div
+                initial={{ opacity: 0, y: -30 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-display p5-cutin-vertical"
+                style={{
+                  position: 'fixed',
+                  left: 'clamp(10px, 2vw, 24px)',
+                  top: '50%',
+                  marginTop: '-130px',
+                  writingMode: 'vertical-rl',
+                  textOrientation: 'mixed',
+                  fontSize: 'clamp(1.35rem, 3.2vw, 2.4rem)',
+                  lineHeight: 1,
+                  color: '#FFFFFF',
+                  letterSpacing: '0.14em',
+                  textShadow: '4px 4px 0 #000',
+                  background: '#08080A',
+                  border: '3px solid #FFF',
+                  padding: '14px 6px',
+                  boxShadow: '5px 5px 0 #000',
+                  zIndex: 6,
+                }}
+              >
+                THE SHOW&apos;S OVER
+              </motion.div>
+
+              {/* Main Diagonal Black Banner with Clean Non-Overlapping Columns */}
+              <motion.div
+                initial={{ x: '-25%', opacity: 0 }}
+                animate={{ x: '0%', opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                className="p5-cutin-banner"
+                style={{
+                  position: 'relative',
+                  zIndex: 4,
+                  width: '100vw',
+                  minHeight: 'clamp(220px, 40vh, 340px)',
+                  background: '#08080A',
+                  borderTop: '8px solid #FFFFFF',
+                  borderBottom: '8px solid #FFFFFF',
+                  boxShadow: '0 22px 70px #000',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 'clamp(12px, 3vw, 36px)',
+                  padding: '22px clamp(20px, 6vw, 72px) 22px clamp(58px, 10vw, 120px)',
+                  transform: 'skewY(-3deg)',
+                }}
+              >
+                {/* Text Column */}
+                <div style={{ flex: 1, minWidth: 0, transform: 'skewY(3deg)', zIndex: 3 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+                    <P5StarBurstSVG size={32} fill="var(--p5-gold)" stroke="#000" />
+                    <span
+                      className="font-mono-p5"
+                      style={{
+                        background: 'var(--p5-red)',
+                        color: '#FFF',
+                        padding: '4px 12px',
+                        fontWeight: 800,
+                        fontSize: 'clamp(0.68rem, 1.4vw, 0.82rem)',
+                        border: '2px solid #FFF',
+                        transform: 'skewX(-10deg)',
+                      }}
+                    >
+                      {cutIn.tag || 'ALL-OUT ATTACK'}
+                    </span>
+                  </div>
+
+                  <h2
+                    className="font-display"
+                    style={{
+                      fontSize: 'clamp(1.75rem, 4.8vw, 3.8rem)',
+                      lineHeight: 0.98,
+                      color: '#FFFFFF',
+                      textShadow: '5px 5px 0 var(--p5-red), 8px 8px 0 #000',
+                      wordBreak: 'break-word',
+                    }}
+                  >
+                    {cutIn.headline}
+                  </h2>
+
+                  <p
+                    className="font-condensed"
+                    style={{
+                      fontSize: 'clamp(0.95rem, 2vw, 1.45rem)',
+                      color: 'var(--p5-gold)',
+                      letterSpacing: '0.08em',
+                      marginTop: '10px',
+                    }}
+                  >
+                    {cutIn.subline}
+                  </p>
+                </div>
+
+                {/* Joker Cutout Portrait Column */}
+                <motion.div
+                  initial={{ x: 100, scale: 1.1 }}
+                  animate={{ x: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                   style={{
-                    background: '#000',
-                    color: 'var(--p5-gold)',
-                    padding: '4px 14px',
-                    fontWeight: 800,
-                    fontSize: '0.84rem',
-                    letterSpacing: '0.14em',
-                    border: '2px solid #FFF',
+                    position: 'relative',
+                    zIndex: 4,
+                    width: 'clamp(115px, 24vw, 290px)',
+                    height: 'clamp(165px, 34vh, 330px)',
+                    overflow: 'hidden',
+                    clipPath: 'polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%)',
+                    border: '4px solid #FFF',
+                    background: '#08080A',
+                    flexShrink: 0,
+                    transform: 'skewY(3deg)',
                   }}
                 >
-                  {cutIn.tag || 'ALL-OUT ATTACK'}
-                </span>
-              </div>
-
-              <motion.h2
-                initial={{ x: 140, scale: 0.75, opacity: 0 }}
-                animate={{ x: 0, scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 360, damping: 18, delay: 0.08 }}
-                className="font-display"
-                style={{
-                  fontSize: 'clamp(2.4rem, 6.4vw, 5.4rem)',
-                  lineHeight: 0.92,
-                  color: '#FFFFFF',
-                  textShadow: '6px 6px 0 #000, -3px -3px 0 var(--p5-gold)',
-                }}
-              >
-                {cutIn.headline}
-              </motion.h2>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.18 }}
-                className="font-condensed"
-                style={{
-                  fontSize: 'clamp(1.1rem, 2.3vw, 1.8rem)',
-                  color: 'var(--p5-gold)',
-                  letterSpacing: '0.12em',
-                  marginTop: '6px',
-                  textShadow: '3px 3px 0 #000',
-                }}
-              >
-                {cutIn.subline}
-              </motion.p>
-            </div>
-          </motion.div>
+                  <img
+                    src="assets/images/joker-p5r.jpg"
+                    alt="Joker All-Out Attack Finisher"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center 15%',
+                    }}
+                  />
+                </motion.div>
+              </motion.div>
+            </>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

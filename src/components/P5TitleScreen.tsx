@@ -17,13 +17,13 @@ export const P5TitleScreen: React.FC<P5TitleScreenProps> = ({ onStartGame }) => 
       exit={{
         clipPath: 'polygon(50% 0, 50% 0, 50% 100%, 50% 100%)',
         opacity: 0,
-        transition: { duration: 0.48, ease: [0.76, 0, 0.24, 1] },
+        transition: { duration: 0.45, ease: [0.76, 0, 0.24, 1] },
       }}
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 9000,
-        background: 'radial-gradient(circle at 70% 40%, rgba(230,0,18,0.25), rgba(8,8,10,0.92) 68%)',
+        background: 'rgba(6, 6, 8, 0.72)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -32,101 +32,112 @@ export const P5TitleScreen: React.FC<P5TitleScreenProps> = ({ onStartGame }) => 
         overflowX: 'hidden',
       }}
     >
-      {/* Dynamic Diagonal P5 Title Stripes */}
-      <div
-        className="p5-red-stripes p5-stripes-anim"
+      {/* Image 1: Giant Diagonal Crimson Wedge Slice across Screen */}
+      <motion.div
+        initial={{ x: '-40%', opacity: 0 }}
+        animate={{ x: '0%', opacity: 0.92 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
         style={{
-          position: 'absolute',
-          left: '-15%',
-          right: '-15%',
-          top: '62%',
-          height: '130px',
-          transform: 'rotate(-7deg)',
-          opacity: 0.85,
-          borderTop: '6px solid #FFF',
-          borderBottom: '6px solid #000',
+          position: 'fixed',
+          inset: '-10%',
+          background: 'linear-gradient(110deg, transparent 15%, rgba(230,0,18,0.88) 42%, transparent 74%)',
+          clipPath: 'polygon(0 78%, 100% 18%, 100% 42%, 0 92%)',
           pointerEvents: 'none',
         }}
       />
 
+      {/* Diagonal Comic Speech Strips like Image 3 */}
       <div
-        className="p5-anime-speedlines"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-      />
+        className="font-display p5-hide-sm"
+        style={{
+          position: 'fixed',
+          top: '8%',
+          right: '4%',
+          background: '#08080A',
+          color: '#FFFFFF',
+          border: '3px solid #FFF',
+          padding: '4px 16px',
+          fontSize: '1.1rem',
+          transform: 'rotate(-8deg)',
+          boxShadow: '6px 6px 0 var(--p5-red)',
+          pointerEvents: 'none',
+        }}
+      >
+        LET US START THE GAME
+      </div>
 
-      {/* Main Title Stage */}
       <div
         style={{
           position: 'relative',
           zIndex: 5,
-          maxWidth: '1060px',
+          maxWidth: '1040px',
           width: '100%',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-          gap: '28px',
+          gap: '32px',
           alignItems: 'center',
           margin: 'auto 0',
         }}
       >
-        {/* LEFT: Giant Title Logo & Press Start Menu */}
+        {/* LEFT: Solid Comic Card + Two-Line Split ALDINO / ZAHRI */}
         <motion.div
-          initial={{ x: -70, opacity: 0 }}
+          initial={{ x: -60, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 220, damping: 22 }}
+          className="p5-solid-card"
+          style={{ padding: 'clamp(20px, 4vw, 32px)' }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
-            <P5StarBurstSVG size={36} fill="var(--p5-gold)" stroke="#000" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+            <P5StarBurstSVG size={32} fill="var(--p5-gold)" stroke="#000" />
             <span
               className="font-mono-p5"
               style={{
-                background: '#000',
-                color: 'var(--p5-gold)',
-                border: '2px solid #FFF',
+                background: 'var(--p5-red)',
+                color: '#FFFFFF',
+                border: '2px solid #FFFFFF',
                 padding: '4px 12px',
-                fontSize: '0.78rem',
+                fontSize: '0.75rem',
                 fontWeight: 800,
-                transform: 'skewX(-12deg)',
+                transform: 'skewX(-10deg)',
               }}
             >
-              ROYAL EDITION // INTERACTIVE PORTFOLIO
+              PERSONA 5 ROYAL EDITION
             </span>
           </div>
 
-          <div style={{ marginBottom: '14px' }}>
-            <RansomText text="ALDINO ZAHRI" size="xl" variant="mixed" />
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '8px', marginBottom: '18px' }}>
+            <RansomText text="ALDINO" size="xl" variant="mixed" />
+            <RansomText text="ZAHRI" size="xl" variant="mixed" />
           </div>
 
           <h1
             className="font-display"
             style={{
-              fontSize: 'clamp(2.5rem, 5.2vw, 4.3rem)',
-              lineHeight: 0.95,
+              fontSize: 'clamp(1.45rem, 3vw, 2.15rem)',
+              lineHeight: 1.08,
               color: '#FFFFFF',
-              textShadow: '6px 6px 0 var(--p5-red), 10px 10px 0 #000',
-              transform: 'skewX(-7deg)',
-              marginBottom: '16px',
+              textShadow: '4px 4px 0 var(--p5-red), 7px 7px 0 #000',
+              transform: 'skewX(-6deg)',
+              marginBottom: '14px',
             }}
           >
-            PHANTOM ARCHITECT <span style={{ color: 'var(--p5-gold)' }}>5R</span>
+            BACKEND ENGINEER <span style={{ color: 'var(--p5-gold)' }}>&amp; VFX EDITOR</span>
           </h1>
 
           <p
             style={{
               color: '#E5E7EB',
-              fontSize: '1.05rem',
-              maxWidth: '520px',
+              fontSize: '0.96rem',
               lineHeight: 1.6,
-              marginBottom: '28px',
-              background: 'rgba(8,8,10,0.85)',
-              padding: '10px 14px',
-              borderLeft: '5px solid var(--p5-red)',
+              marginBottom: '24px',
+              borderLeft: '4px solid var(--p5-red)',
+              paddingLeft: '12px',
             }}
           >
-            Backend Infrastructure Engineer &amp; 4K VFX Motion Editor — enter the Metaverse palace to inspect skills, 3D reels, Oracle CLI, and send a Calling Card.
+            HMJ MI Politeknik Negeri Sriwijaya developer building Node.js &amp; Python web platforms and 3D event visuals in Blender &amp; After Effects.
           </p>
 
-          {/* P5 Title Screen Menu Commands */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', maxWidth: '410px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <motion.button
               onMouseEnter={() => {
                 setHoveredBtn('new');
@@ -137,11 +148,11 @@ export const P5TitleScreen: React.FC<P5TitleScreenProps> = ({ onStartGame }) => 
                 p5Audio.playAllOutCutIn();
                 onStartGame(false);
               }}
-              animate={hoveredBtn === 'new' ? { x: 10, scale: 1.04 } : { x: 0, scale: 1 }}
+              animate={hoveredBtn === 'new' ? { x: 8 } : { x: 0 }}
               className="p5-cmd-btn"
-              style={{ justifyContent: 'space-between', padding: '16px 26px', fontSize: '1.25rem' }}
+              style={{ justifyContent: 'space-between', padding: '14px 22px', fontSize: '1.15rem' }}
             >
-              <span>▶ NEW GAME // ENTER PALACE</span>
+              <span>▶ NEW GAME</span>
               <span>★</span>
             </motion.button>
 
@@ -155,20 +166,20 @@ export const P5TitleScreen: React.FC<P5TitleScreenProps> = ({ onStartGame }) => 
                 p5Audio.playAllOutCutIn();
                 onStartGame(true);
               }}
-              animate={hoveredBtn === 'showtime' ? { x: 10, scale: 1.04 } : { x: 0, scale: 1 }}
+              animate={hoveredBtn === 'showtime' ? { x: 8 } : { x: 0 }}
               className="p5-cmd-btn p5-cmd-btn-black"
-              style={{ justifyContent: 'space-between', padding: '14px 26px', fontSize: '1.1rem' }}
+              style={{ justifyContent: 'space-between', padding: '12px 22px', fontSize: '1.02rem' }}
             >
-              <span>⚡ SHOWTIME ENTRY (CUT-IN)</span>
+              <span>★ SHOWTIME ENTRY</span>
               <span>♦</span>
             </motion.button>
           </div>
         </motion.div>
 
-        {/* RIGHT: Giant Spinning Phantom Emblem & Portrait Silhouette */}
+        {/* RIGHT: Giant Phantom Thieves Emblem */}
         <motion.div
-          initial={{ scale: 0.75, opacity: 0, rotate: 10 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
+          initial={{ scale: 0.78, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 180, damping: 20, delay: 0.1 }}
           style={{
             display: 'flex',
@@ -183,34 +194,23 @@ export const P5TitleScreen: React.FC<P5TitleScreenProps> = ({ onStartGame }) => 
             transition={{ repeat: Infinity, duration: 4.5, ease: 'easeInOut' }}
             style={{ position: 'relative' }}
           >
-            <PhantomThievesLogoSVG size={250} />
-            <motion.div
-              animate={{ scale: [1, 1.16, 1], rotate: [0, 360] }}
-              transition={{ repeat: Infinity, duration: 14, ease: 'linear' }}
-              style={{
-                position: 'absolute',
-                inset: -16,
-                border: '3px dashed var(--p5-gold)',
-                borderRadius: '50%',
-                pointerEvents: 'none',
-              }}
-            />
+            <PhantomThievesLogoSVG size={220} />
           </motion.div>
 
           <div
             className="font-display"
             style={{
               marginTop: '18px',
-              background: '#000',
+              background: '#08080A',
               color: '#FFF',
               border: '3px solid #FFF',
-              padding: '6px 20px',
+              padding: '6px 22px',
               fontSize: '1.1rem',
               transform: 'skewX(-12deg)',
               boxShadow: '6px 6px 0 var(--p5-red)',
             }}
           >
-            TAKE YOUR HEART // PRESS TO INFILTRATE
+            TAKE YOUR HEART
           </div>
         </motion.div>
       </div>

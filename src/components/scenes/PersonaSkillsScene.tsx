@@ -36,9 +36,9 @@ export const PersonaSkillsScene: React.FC = () => {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}
+      style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
     >
-      {/* Header + Filter Blades */}
+      {/* Header + Unbreakable Filter Buttons */}
       <div
         style={{
           display: 'flex',
@@ -50,20 +50,15 @@ export const PersonaSkillsScene: React.FC = () => {
       >
         <RansomText text="PERSONA SKILLS" size="lg" variant="mixed" />
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {FILTERS.map((f) => {
             const active = filter === f.key;
             return (
               <button
                 key={f.key}
                 onClick={() => handleFilterChange(f.key)}
-                className="p5-cmd-btn"
-                style={{
-                  padding: '8px 14px',
-                  fontSize: '0.8rem',
-                  background: active ? 'var(--p5-gold)' : '#08080A',
-                  color: active ? '#000' : '#FFF',
-                }}
+                className={`p5-cmd-btn ${active ? 'p5-cmd-btn-gold' : 'p5-cmd-btn-black'}`}
+                style={{ padding: '8px 16px', fontSize: '0.82rem' }}
               >
                 <span>{f.label}</span>
               </button>
@@ -72,7 +67,7 @@ export const PersonaSkillsScene: React.FC = () => {
         </div>
       </div>
 
-      {/* P5R Split Equip Screen (No mode="wait" or layout locks!) */}
+      {/* P5R Split Equip Screen */}
       <div
         style={{
           display: 'grid',
@@ -84,16 +79,11 @@ export const PersonaSkillsScene: React.FC = () => {
         {/* LEFT: Inspected Active Persona Card */}
         <motion.div
           key={selected.id}
-          initial={{ opacity: 0, x: -18, rotate: -1.5 }}
-          animate={{ opacity: 1, x: 0, rotate: -0.8 }}
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className="p5-torn-panel"
-          style={{
-            background: '#08080A',
-            padding: '24px',
-            filter: 'drop-shadow(10px 10px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #FFF)',
-            position: 'relative',
-          }}
+          className="p5-solid-card"
+          style={{ padding: '24px', position: 'relative' }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 8 }}>
             <P5ElementBadgeSVG element={selected.element} />
@@ -108,13 +98,13 @@ export const PersonaSkillsScene: React.FC = () => {
                 width: 68,
                 height: 68,
                 background: '#14141A',
-                clipPath: 'polygon(10% 0, 100% 8%, 90% 100%, 0 92%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: '12px',
-                border: `2px solid ${selected.accentColor}`,
-                filter: `drop-shadow(4px 4px 0 var(--p5-red))`,
+                border: `2.5px solid ${selected.accentColor}`,
+                boxShadow: '4px 4px 0 var(--p5-red)',
+                transform: 'rotate(-4deg)',
                 flexShrink: 0,
               }}
             >
@@ -139,13 +129,12 @@ export const PersonaSkillsScene: React.FC = () => {
             {selected.description}
           </p>
 
-          {/* Mastery Gauge */}
           <div style={{ marginBottom: '18px' }}>
             <div
               className="font-mono-p5"
               style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.74rem', marginBottom: 6 }}
             >
-              <span>SKILL MASTERY</span>
+              <span>PROFICIENCY</span>
               <span style={{ color: 'var(--p5-gold)', fontWeight: 800 }}>{selected.mastery}%</span>
             </div>
             <div style={{ height: 12, background: '#1F2937', transform: 'skewX(-14deg)', padding: 2 }}>
@@ -162,13 +151,15 @@ export const PersonaSkillsScene: React.FC = () => {
             {selected.comboTags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono-p5 p5-blade"
+                className="font-mono-p5"
                 style={{
                   background: 'var(--p5-red)',
                   color: '#FFF',
-                  padding: '5px 12px',
+                  border: '1.5px solid #FFF',
+                  padding: '5px 11px',
                   fontSize: '0.72rem',
                   fontWeight: 700,
+                  transform: 'skewX(-8deg)',
                 }}
               >
                 <Sparkles size={11} style={{ display: 'inline', marginRight: 5 }} />
@@ -178,7 +169,7 @@ export const PersonaSkillsScene: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* RIGHT: Interactive Jagged Skill Blades with Official Logos */}
+        {/* RIGHT: Interactive Unbreakable Skill Selection Blades */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {filtered.map((skill, idx) => {
             const isSel = selected.id === skill.id;
@@ -193,25 +184,24 @@ export const PersonaSkillsScene: React.FC = () => {
                   p5Audio.playHoverTick(680 + idx * 45);
                   setSelected(skill);
                 }}
-                whileHover={{ x: 8, scale: 1.02 }}
-                className="p5-blade"
+                whileHover={{ x: 6 }}
+                whileTap={{ scale: 0.98 }}
                 style={{
-                  border: 'none',
+                  border: '2.5px solid #FFFFFF',
                   cursor: 'pointer',
                   textAlign: 'left',
-                  padding: '13px 18px',
+                  padding: '12px 18px',
                   background: isSel ? 'var(--p5-red)' : '#0B0B0F',
-                  color: '#FFF',
-                  filter: isSel
-                    ? 'drop-shadow(7px 7px 0 #000) drop-shadow(-2px -2px 0 #FFF)'
-                    : 'drop-shadow(4px 4px 0 var(--p5-red))',
+                  color: '#FFFFFF',
+                  boxShadow: isSel ? '6px 6px 0 #000' : '4px 4px 0 var(--p5-red)',
+                  transform: 'skewX(-6deg)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: '12px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, transform: 'skewX(6deg)' }}>
                   <div
                     style={{
                       width: 38,
@@ -241,7 +231,7 @@ export const PersonaSkillsScene: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="font-display" style={{ fontSize: '1.4rem', color: 'var(--p5-gold)', flexShrink: 0 }}>
+                <div className="font-display" style={{ fontSize: '1.35rem', color: 'var(--p5-gold)', flexShrink: 0, transform: 'skewX(6deg)' }}>
                   {skill.mastery}%
                 </div>
               </motion.button>

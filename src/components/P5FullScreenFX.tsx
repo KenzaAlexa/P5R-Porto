@@ -7,15 +7,16 @@ interface SlashBurst {
   y: number;
   angle: number;
   word: string;
+  sfx: string;
 }
 
-const COMIC_WORDS = ['HIT!', 'WEAK!', 'CRIT!', '1 MORE!', 'TECH!'];
+const COMIC_WORDS = ['HIT!', 'WEAK!', 'CRIT!', '1 MORE!', 'TECH!', 'SHOWTIME!'];
+const MANGA_SFX = ['バキィ!', 'ゴゴゴ', 'シュッ!', 'ドゴォ!'];
 
 export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ theme }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [slashes, setSlashes] = useState<SlashBurst[]>([]);
 
-  // 1. Fullscreen Floating P5 Stars & Ink Splatter Particle Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -29,7 +30,7 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
     resize();
     window.addEventListener('resize', resize);
 
-    interface StarParticle {
+    interface AmbientParticle {
       x: number;
       y: number;
       size: number;
@@ -37,21 +38,63 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       vy: number;
       rot: number;
       vRot: number;
-      kind: 'star' | 'diamond' | 'slash';
+      kind: 'star' | 'diamond' | 'flare' | 'streak';
       colorIdx: number;
+      twinkle: number;
     }
 
-    const particles: StarParticle[] = Array.from({ length: 38 }, () => ({
+    // Super dense, lush P5R full-screen particle atmosphere!
+    const ambient: AmbientParticle[] = Array.from({ length: 68 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      size: 6 + Math.random() * 14,
-      vx: -0.35 - Math.random() * 0.65,
-      vy: -0.25 - Math.random() * 0.55,
+      size: 6 + Math.random() * 15,
+      vx: -0.55 - Math.random() * 1.1,
+      vy: -0.35 - Math.random() * 0.85,
       rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.03,
-      kind: Math.random() > 0.45 ? 'star' : Math.random() > 0.5 ? 'diamond' : 'slash',
+      vRot: (Math.random() - 0.5) * 0.045,
+      kind:
+        Math.random() > 0.65
+          ? 'star'
+          : Math.random() > 0.5
+          ? 'flare'
+          : Math.random() > 0.45
+          ? 'diamond'
+          : 'streak',
       colorIdx: Math.floor(Math.random() * 3),
+      twinkle: Math.random() * Math.PI * 2,
     }));
+
+    interface TrailSpark {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      life: number;
+      size: number;
+      gold: boolean;
+    }
+    const trail: TrailSpark[] = [];
+    let lastTrailTime = 0;
+
+    const onMouseMove = (e: MouseEvent) => {
+      const now = performance.now();
+      if (now - lastTrailTime < 18) return;
+      lastTrailTime = now;
+      for (let i = 0; i < 3; i++) {
+        trail.push({
+          x: e.clientX + (Math.random() - 0.5) * 10,
+          y: e.clientY + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 2.1,
+          vy: (Math.random() - 0.5) * 2.1 - 0.6,
+          life: 1.0,
+          size: 3.5 + Math.random() * 5.5,
+          gold: Math.random() > 0.5,
+        });
+      }
+      if (trail.length > 85) trail.splice(0, trail.length - 85);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     const drawStar = (x: number, y: number, r: number, rot: number, color: string) => {
       ctx.save();
@@ -60,7 +103,7 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       ctx.fillStyle = color;
       ctx.beginPath();
       for (let i = 0; i < 10; i++) {
-        const rad = i % 2 === 0 ? r : r * 0.42;
+        const rad = i % 2 === 0 ? r : r * 0.4;
         const a = (i * Math.PI) / 5;
         if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
         else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
@@ -70,27 +113,46 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       ctx.restore();
     };
 
+    // Image 1 4-point twinkling golden star flare
+    const drawDiamondFlare = (x: number, y: number, r: number, alpha: number) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(255, 240, 175, ${alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 1.8);
+      ctx.quadraticCurveTo(0, 0, r * 1.8, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r * 1.8);
+      ctx.quadraticCurveTo(0, 0, -r * 1.8, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r * 1.8);
+      ctx.fill();
+      ctx.restore();
+    };
+
     let raf = 0;
+    let tick = 0;
     const render = () => {
       raf = requestAnimationFrame(render);
+      tick += 0.05;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const palette =
         theme === 'velvet'
-          ? ['rgba(37,99,235,0.34)', 'rgba(250,204,21,0.34)', 'rgba(255,255,255,0.2)']
-          : ['rgba(230,0,18,0.34)', 'rgba(255,230,0,0.28)', 'rgba(255,255,255,0.18)'];
+          ? ['rgba(37,99,235,0.42)', 'rgba(250,204,21,0.36)', 'rgba(255,255,255,0.24)']
+          : ['rgba(230,0,18,0.42)', 'rgba(255,230,0,0.34)', 'rgba(255,255,255,0.22)'];
 
-      for (const p of particles) {
+      for (const p of ambient) {
         p.x += p.vx;
         p.y += p.vy;
         p.rot += p.vRot;
-
         if (p.x < -30) p.x = canvas.width + 30;
         if (p.y < -30) p.y = canvas.height + 30;
 
         const col = palette[p.colorIdx];
         if (p.kind === 'star') {
           drawStar(p.x, p.y, p.size, p.rot, col);
+        } else if (p.kind === 'flare') {
+          const alpha = 0.25 + Math.abs(Math.sin(tick + p.twinkle)) * 0.55;
+          drawDiamondFlare(p.x, p.y, p.size * 0.75, alpha);
         } else if (p.kind === 'diamond') {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -101,15 +163,28 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
         } else {
           ctx.save();
           ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.strokeStyle = col;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(-p.size, 0);
-          ctx.lineTo(p.size, 0);
-          ctx.stroke();
+          ctx.rotate(-0.34);
+          ctx.fillStyle = col;
+          ctx.fillRect(-p.size * 1.7, -1.5, p.size * 3.4, 3);
           ctx.restore();
         }
+      }
+
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const t = trail[i];
+        t.x += t.vx;
+        t.y += t.vy;
+        t.life -= 0.04;
+        if (t.life <= 0) {
+          trail.splice(i, 1);
+          continue;
+        }
+        const col = t.gold
+          ? `rgba(255, 230, 0, ${t.life * 0.9})`
+          : theme === 'velvet'
+          ? `rgba(56, 189, 248, ${t.life * 0.9})`
+          : `rgba(230, 0, 18, ${t.life * 0.95})`;
+        drawStar(t.x, t.y, t.size * t.life, t.life * 3, col);
       }
     };
 
@@ -117,19 +192,20 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', onMouseMove);
     };
   }, [theme]);
 
-  // 2. Click-Anywhere Anime Dagger Slash + Comic Star Hit Effect
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
       const id = Date.now() + Math.random();
-      const angle = -45 + Math.random() * 90;
+      const angle = -42 + Math.random() * 84;
       const word = COMIC_WORDS[Math.floor(Math.random() * COMIC_WORDS.length)];
-      setSlashes((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY, angle, word }]);
+      const sfx = MANGA_SFX[Math.floor(Math.random() * MANGA_SFX.length)];
+      setSlashes((prev) => [...prev.slice(-6), { id, x: e.clientX, y: e.clientY, angle, word, sfx }]);
       setTimeout(() => {
         setSlashes((prev) => prev.filter((s) => s.id !== id));
-      }, 420);
+      }, 480);
     };
     window.addEventListener('mousedown', onDown);
     return () => window.removeEventListener('mousedown', onDown);
@@ -146,17 +222,28 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
       }}
       aria-hidden="true"
     >
+      <div
+        className="p5-vignette-pulse"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          boxShadow:
+            theme === 'velvet'
+              ? 'inset 0 0 110px rgba(29, 78, 216, 0.42)'
+              : 'inset 0 0 110px rgba(230, 0, 18, 0.42)',
+        }}
+      />
+
       <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0 }} />
 
-      {/* Click Dagger Slashes */}
       <AnimatePresence>
         {slashes.map((s) => (
           <motion.div
             key={s.id}
-            initial={{ opacity: 1, scale: 0.3 }}
-            animate={{ opacity: 0, scale: 1.35 }}
+            initial={{ opacity: 1, scale: 0.35 }}
+            animate={{ opacity: 0, scale: 1.5 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.38, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
             style={{
               position: 'fixed',
               left: s.x,
@@ -165,33 +252,70 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
               translateY: '-50%',
             }}
           >
-            {/* Razor Slash Streak */}
+            {/* Ring Flash */}
             <div
               style={{
-                width: 110,
+                position: 'absolute',
+                left: -26,
+                top: -26,
+                width: 52,
+                height: 52,
+                borderRadius: '50%',
+                border: '3px solid var(--p5-gold)',
+              }}
+            />
+            <div
+              style={{
+                width: 140,
                 height: 7,
-                background: 'var(--p5-white)',
-                boxShadow: '0 0 18px var(--p5-red), 0 0 8px var(--p5-gold)',
+                background: '#FFFFFF',
+                boxShadow: '0 0 20px var(--p5-red), 0 0 10px var(--p5-gold)',
                 transform: `rotate(${s.angle}deg)`,
                 clipPath: 'polygon(0 50%, 40% 0, 100% 50%, 40% 100%)',
               }}
             />
-            {/* Comic Micro Stamp */}
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 16,
+                width: 95,
+                height: 5,
+                background: 'var(--p5-gold)',
+                transform: `rotate(${s.angle + 78}deg)`,
+                clipPath: 'polygon(0 50%, 45% 0, 100% 50%, 45% 100%)',
+              }}
+            />
+            <div
+              className="font-p5-menu"
+              style={{
+                position: 'absolute',
+                top: -36,
+                left: 22,
+                background: 'var(--p5-red)',
+                color: 'var(--p5-gold)',
+                border: '2px solid #000',
+                padding: '1px 8px',
+                fontSize: '0.88rem',
+                transform: 'rotate(-10deg)',
+                boxShadow: '3px 3px 0 #000',
+              }}
+            >
+              {s.word}
+            </div>
             <div
               className="font-display"
               style={{
                 position: 'absolute',
-                top: -28,
-                left: 16,
-                background: 'var(--p5-red)',
-                color: 'var(--p5-gold)',
-                border: '2px solid #000',
-                padding: '1px 6px',
-                fontSize: '0.72rem',
-                transform: 'rotate(-10deg)',
+                bottom: -32,
+                right: 12,
+                color: '#FFFFFF',
+                WebkitTextStroke: '1.5px #000',
+                fontSize: '0.9rem',
+                transform: 'rotate(8deg)',
               }}
             >
-              {s.word}
+              {s.sfx}
             </div>
           </motion.div>
         ))}

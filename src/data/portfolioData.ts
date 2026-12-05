@@ -1,3 +1,22 @@
+export type SceneId = 'status' | 'persona' | 'palaces' | 'oracle' | 'confidant' | 'calling';
+
+export interface SceneMeta {
+  id: SceneId;
+  label: string;
+  shortLabel: string;
+  jp: string;
+  bigTitle: string;
+}
+
+export const GAME_SCENES: SceneMeta[] = [
+  { id: 'status', label: 'STATUS', shortLabel: 'STATUS', jp: 'ステータス', bigTitle: 'PHANTOM STATUS' },
+  { id: 'persona', label: 'PERSONA', shortLabel: 'PERSONA', jp: 'ペルソナ', bigTitle: 'PERSONA SKILLS' },
+  { id: 'palaces', label: 'PALACES', shortLabel: 'PALACES', jp: 'パレス', bigTitle: 'TARGET PALACES' },
+  { id: 'oracle', label: 'ORACLE', shortLabel: 'ORACLE', jp: 'ナビ', bigTitle: 'ORACLE TERMINAL' },
+  { id: 'confidant', label: 'CONFIDANT', shortLabel: 'COOP', jp: 'コープ', bigTitle: 'CONFIDANT RANKS' },
+  { id: 'calling', label: 'CALLING CARD', shortLabel: 'CARD', jp: '予告状', bigTitle: 'TAKE YOUR HEART' },
+];
+
 export interface SkillItem {
   id: string;
   name: string;
@@ -50,6 +69,13 @@ export interface SocialStat {
   value: number;
 }
 
+export interface FactHighlight {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export const TECH_LOGOS: Record<string, string> = {
   'Node.js': 'assets/logos/nodejs.svg',
   Python: 'assets/logos/python.svg',
@@ -67,154 +93,144 @@ export const TECH_LOGOS: Record<string, string> = {
 
 export const PROFILE = {
   brand: 'ALDINO.',
-  codename: 'JOKER // ARCHITECT',
   fullName: 'Aldino Zahri Ramadhan',
   shortName: 'Aldino',
   title: 'Backend Engineer & VFX Motion Editor',
   organization: 'HMJ MI POLITEKNIK NEGERI SRIWIJAYA',
   email: 'aldinozahri21@gmail.com',
   summary:
-    'Architecting high-throughput backend infrastructure, resilient distributed APIs, and cinema-grade 3D visual effects & CGI motion graphics with razor-sharp precision and Phantom-tier flair.',
+    'Backend developer and VFX editor at HMJ MI Politeknik Negeri Sriwijaya. I build web platforms with Node.js, Python, and PHP, and create 3D event bumpers using After Effects and Blender — including the official IT-Festival 2026 site and POSMI 3D opener.',
   socials: [
-    { name: 'GitHub', url: 'https://github.com/KenzaAlexa', icon: 'assets/icons/github.svg', tag: 'SOURCE CODE' },
-    { name: 'Instagram', url: 'https://www.instagram.com/dnwithme', icon: 'assets/icons/instagram.svg', tag: 'VFX REELS' },
-    { name: 'Discord', url: 'https://discord.gg/vasF94DB', icon: 'assets/icons/discord.svg', tag: 'HIDEOUT' },
+    { name: 'GitHub', url: 'https://github.com/KenzaAlexa', icon: 'assets/icons/github.svg' },
+    { name: 'Instagram', url: 'https://www.instagram.com/dnwithme', icon: 'assets/icons/instagram.svg' },
+    { name: 'Discord', url: 'https://discord.gg/vasF94DB', icon: 'assets/icons/discord.svg' },
   ],
-  testimonial: {
-    speaker: 'MARK ZUCKERBERG',
-    role: 'Founder & CEO',
-    initials: 'MZ',
-    quote:
-      'Aldino built our high-concurrency microservices backend and cinematic launch visual ahead of schedule with breathtaking polish and zero downtime.',
-  },
 };
 
 export const HERO_ROLES = [
   'Backend Engineer',
   'VFX & Motion Editor',
   'Node.js & Python Developer',
-  'Blender 3D & CGI Specialist',
+  'Blender 3D & After Effects',
   'HMJ MI Polsri Member',
-  'Phantom Systems Architect',
 ];
 
-export const HUD_METRICS = [
-  { id: 'exp', label: 'EXPERIENCE', value: 3, suffix: '+ YRS', icon: '⚡' },
-  { id: 'projects', label: 'SYSTEMS & VFX', value: 48, suffix: '+', icon: '★' },
-  { id: 'uptime', label: 'API UPTIME', value: 99.9, suffix: '%', icon: '♦' },
-  { id: 'frames', label: 'RENDER FRAMES', value: 1.8, suffix: 'M+', icon: '▶' },
-  { id: 'coffee', label: 'LEBLANC FUEL', value: 100, suffix: '%', icon: '☕' },
+export const GROUNDED_HIGHLIGHTS: FactHighlight[] = [
+  { id: 'org', label: 'ORGANIZATION', value: 'HMJ MI Polsri', detail: '2024 — Present' },
+  { id: 'backend', label: 'CORE BACKEND', value: 'Node.js • Python', detail: 'REST APIs & PHP MVC' },
+  { id: 'vfx', label: '3D & MOTION', value: 'After Effects • Blender', detail: 'Compositing & 3D' },
+  { id: 'shipped', label: 'SHIPPED WORK', value: '3 Real Projects', detail: 'Web & Event VFX' },
 ];
 
 export const SOCIAL_STATS: SocialStat[] = [
-  { label: 'Knowledge', subLabel: 'BACKEND ARCH', rank: 'Lv.5 Erudite', value: 98 },
-  { label: 'Proficiency', subLabel: 'VFX & 3D CGI', rank: 'Lv.5 Transcendent', value: 96 },
-  { label: 'Charm', subLabel: 'MOTION DESIGN', rank: 'Lv.5 Debonair', value: 95 },
-  { label: 'Guts', subLabel: 'CLOUD & DEVOPS', rank: 'Lv.5 Lionhearted', value: 92 },
-  { label: 'Kindness', subLabel: 'LEADERSHIP', rank: 'Lv.5 Angelic', value: 94 },
+  { label: 'Knowledge', subLabel: 'BACKEND ARCH', rank: 'Lv.5 Erudite', value: 94 },
+  { label: 'Proficiency', subLabel: 'VFX & 3D CGI', rank: 'Lv.5 Transcendent', value: 92 },
+  { label: 'Guts', subLabel: 'CLOUD & DEVOPS', rank: 'Lv.5 Dauntless', value: 90 },
+  { label: 'Charm', subLabel: 'MOTION DESIGN', rank: 'Lv.4 Charismatic', value: 82 },
+  { label: 'Kindness', subLabel: 'TEAM DIVISION', rank: 'Lv.4 Selfless', value: 84 },
 ];
 
 export const PERSONA_SKILLS: SkillItem[] = [
   {
     id: 'nodejs',
-    name: 'Node.js & Microservices',
-    arcana: 'THE FOOL // 00',
+    name: 'Node.js & Express APIs',
+    arcana: '00 THE FOOL',
     element: 'ALMIGHTY',
-    tier: 'SEVERE THROUGHPUT',
-    cost: '14ms LATENCY',
-    mastery: 98,
+    tier: 'PRIMARY BACKEND',
+    cost: 'REST & WEBSOCKETS',
+    mastery: 94,
     category: 'backend',
     logo: 'assets/logos/nodejs.svg',
     accentColor: '#539E43',
     description:
-      'High-throughput event loops, WebSockets, REST/gRPC architectures, and multi-node clustering capable of handling massive concurrent strikes.',
-    comboTags: ['Express / Fastify', 'TypeScript', 'WebSockets', 'Redis Pub/Sub'],
+      'Building server-side APIs, event registration backends, real-time WebSocket handlers, and modular Express/TypeScript services.',
+    comboTags: ['Express', 'TypeScript', 'WebSockets', 'PostgreSQL'],
   },
   {
     id: 'python',
-    name: 'Python & Data Pipelines',
-    arcana: 'THE MAGICIAN // I',
+    name: 'Python & Automation',
+    arcana: 'I MAGICIAN',
     element: 'ELEC',
-    tier: 'COLOSSAL AUTOMATION',
+    tier: 'DATA & SCRIPTS',
     cost: 'ASYNC WORKERS',
-    mastery: 95,
+    mastery: 90,
     category: 'backend',
     logo: 'assets/logos/python.svg',
     accentColor: '#FFD43B',
     description:
-      'Asynchronous workers, Celery distributed queues, automated data pipelining, and custom Blender/AE render farm scripting.',
-    comboTags: ['FastAPI', 'Celery', 'AsyncIO', 'Render Scripts'],
+      'Writing asynchronous backend workers, task queues, and workflow automation scripts for web services and render pipelines.',
+    comboTags: ['FastAPI', 'Celery', 'AsyncIO', 'Automation'],
   },
   {
     id: 'after-effects',
     name: 'After Effects & Compositing',
-    arcana: 'THE EMPRESS // III',
+    arcana: 'III EMPRESS',
     element: 'CGI / PSY',
-    tier: 'SHOWTIME COMPOSITE',
-    cost: '60FPS ULTRA',
-    mastery: 96,
+    tier: 'MOTION & VFX',
+    cost: 'COMPOSITING',
+    mastery: 93,
     category: 'vfx',
     logo: 'assets/logos/aftereffects.svg',
     accentColor: '#9999FF',
     description:
-      'Complex visual effects, particle simulations, optical motion tracking, anime-grade kinetic typography, and broadcast video editing.',
-    comboTags: ['Motion Tracking', 'Trapcode / Particles', 'Color Grading', 'Expressions'],
+      'Motion graphics, particle compositing, camera tracking, kinetic typography, and broadcast event opening sequences.',
+    comboTags: ['Motion Tracking', 'Particles', 'Color Grading', 'Expressions'],
   },
   {
     id: 'blender',
-    name: 'Blender 3D & CGI Shaders',
-    arcana: 'THE EMPEROR // IV',
+    name: 'Blender 3D & Shaders',
+    arcana: 'IV EMPEROR',
     element: 'NUKE',
-    tier: 'ATOMIC 3D RENDER',
+    tier: '3D VISUALS',
     cost: 'CYCLES / EEVEE',
-    mastery: 92,
+    mastery: 89,
     category: 'vfx',
     logo: 'assets/logos/blender.svg',
     accentColor: '#EA7600',
     description:
-      '3D character & hard-surface modeling, procedural NPR/anime & PBR shaders, cinematic volumetric lighting, and Cycles rendering.',
-    comboTags: ['Hard-Surface', 'Shader Nodes', 'Cycles CGI', 'Camera Rigging'],
+      'Hard-surface modeling, procedural materials, camera choreography, and Cycles rendering for event bumpers and 3D teasers.',
+    comboTags: ['3D Modeling', 'Shader Nodes', 'Cycles Render', 'Lighting'],
   },
   {
     id: 'php',
     name: 'PHP Server Architecture',
-    arcana: 'HIEROPHANT // V',
+    arcana: 'V HIEROPHANT',
     element: 'CURSE',
-    tier: 'HEAVY SERVER CORE',
-    cost: 'MVC ENGINE',
-    mastery: 94,
+    tier: 'WEB BACKEND',
+    cost: 'MVC APPS',
+    mastery: 91,
     category: 'backend',
     logo: 'assets/logos/php.svg',
     accentColor: '#777BB4',
     description:
-      'Robust server-side scripting, secure RESTful API endpoints, clean MVC architecture, and battle-tested dynamic web platforms.',
-    comboTags: ['Laravel / MVC', 'PostgreSQL', 'REST APIs', 'Auth Security'],
+      'Server-side web development, structured MVC patterns, database integration, and REST endpoints for campus and organization sites.',
+    comboTags: ['MVC Pattern', 'MySQL / PgSQL', 'REST APIs', 'Auth'],
   },
   {
     id: 'docker',
-    name: 'Docker, Kubernetes & CI/CD',
-    arcana: 'THE CHARIOT // VII',
+    name: 'Docker & Deployment',
+    arcana: 'VII CHARIOT',
     element: 'BLESS',
-    tier: 'ZERO-DOWNTIME SHIELD',
-    cost: '99.9% UPTIME',
-    mastery: 90,
+    tier: 'INFRASTRUCTURE',
+    cost: 'CONTAINERS',
+    mastery: 86,
     category: 'cloud',
     logo: 'assets/logos/docker.svg',
     accentColor: '#2496ED',
     description:
-      'Container orchestration, zero-downtime rolling updates, automated GitHub Actions pipelines, and hardened Linux cloud deployments.',
-    comboTags: ['Docker Compose', 'Kubernetes', 'Nginx', 'CI/CD Pipelines'],
+      'Containerizing backend services with Docker Compose, reverse proxy setup with Nginx, and automated build/deploy pipelines.',
+    comboTags: ['Docker Compose', 'Nginx', 'Linux VPS', 'CI/CD'],
   },
 ];
 
 export const PALACE_PROJECTS: ProjectItem[] = [
   {
     id: 'it-fest',
-    codeName: 'PALACE 01 // DIGITAL ARENA',
-    palaceTitle: 'TARGET: NATIONAL TECH SUMMIT',
-    title: 'WEB IT FESTIVAL',
+    codeName: 'PALACE 01',
+    palaceTitle: 'NATIONAL TECH EVENT',
+    title: 'WEB IT FESTIVAL 2026',
     badge: 'BACKEND & FULL STACK',
-    securityLevel: '99% SECURED',
+    securityLevel: 'LIVE PRODUCTION',
     image: 'assets/images/project-ai.png',
     tags: [
       { label: 'Node.js', logo: 'assets/logos/nodejs.svg' },
@@ -222,16 +238,16 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'Next.js', logo: 'assets/logos/nextjs.svg' },
     ],
     description:
-      'An interactive official platform for IT-Festival 2026, designed for students and technology enthusiasts to sharpen technical skills, expand professional networks, and participate in prestigious national competitions and workshops.',
+      'Official platform for IT-Festival 2026 at Politeknik Negeri Sriwijaya, built for student participants to register for national competitions, webinars, and technical workshops.',
     liveUrl: 'https://hmjmi.polsri.ac.id/IT-Fest/',
   },
   {
     id: 'bumper-vfx',
-    codeName: 'PALACE 02 // VELVET CINEMA',
-    palaceTitle: 'TARGET: 4K CGI SHOWCASE',
+    codeName: 'PALACE 02',
+    palaceTitle: 'EVENT VFX REEL',
     title: 'Bumper Event & 3D Motion',
-    badge: '4K VFX CINEMA',
-    securityLevel: 'TREASURE CAPTURED',
+    badge: '4K VFX VIDEO',
+    securityLevel: 'VIDEO SHOWCASE',
     image: 'assets/images/bumper.png',
     fallbackImage: 'assets/images/project-fintech.png',
     tags: [
@@ -240,7 +256,7 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'Premiere Pro', logo: 'assets/logos/premierepro.svg' },
     ],
     description:
-      'A high-energy cinematic event opening teaser crafted with dynamic 3D sports elements, fluid particle simulations, and impactful audio design.',
+      'Opening bumper teaser for POSMI HMJ MI combining 3D modeling in Blender, compositing and particle effects in After Effects, and sound mixing in Premiere Pro.',
     hasVideoReel: true,
     videoSources: [
       'assets/images/statis.mp4',
@@ -249,19 +265,19 @@ export const PALACE_PROJECTS: ProjectItem[] = [
     ],
     vfxBreakdown: [
       'After Effects Compositing',
-      'Blender 3D CGI Shaders',
-      'Dynamic Color Grading (LUTs)',
-      'Optical Flare Simulation',
-      'Sound FX Audio Mix',
+      'Blender 3D Shaders',
+      'Color Grading',
+      'Optical Flares',
+      'Audio Mix',
     ],
   },
   {
     id: 'tourism-web',
-    codeName: 'PALACE 03 // ARCHIPELAGO REALM',
-    palaceTitle: 'TARGET: CULTURAL EXPLORER',
-    title: 'Indonesian Tourism Web Experience',
-    badge: 'FRONTEND EXPERIENCE',
-    securityLevel: '100% CLEARED',
+    codeName: 'PALACE 03',
+    palaceTitle: 'FRONTEND SHOWCASE',
+    title: 'Indonesian Tourism Web',
+    badge: 'FRONTEND WEB',
+    securityLevel: 'LIVE DEMO',
     image: 'assets/images/travel.png',
     fallbackImage: 'assets/images/project-saas.png',
     tags: [
@@ -270,7 +286,7 @@ export const PALACE_PROJECTS: ProjectItem[] = [
       { label: 'JavaScript', logo: 'assets/logos/javascript.svg' },
     ],
     description:
-      'A sleek, responsive travel platform showcasing Indonesian natural wonders and cultural destinations, built with pure semantic HTML, CSS, and modern JavaScript.',
+      'Responsive travel showcase highlighting Indonesian destinations and local culture using clean semantic HTML5, CSS3 layouts, and vanilla JavaScript.',
     liveUrl: 'https://kenzaalexa.github.io/web-itsfest/#home',
   },
 ];
@@ -281,12 +297,12 @@ export const CONFIDANT_EXPERIENCE: ExperienceItem[] = [
     commitHash: '8f3a91b',
     branchTag: 'HEAD -> main',
     period: '2024 — PRESENT',
-    arcanaName: 'HIEROPHANT // ACADEMIC DIVISION',
+    arcanaName: 'HIEROPHANT • ACADEMIC DIVISION',
     rank: 10,
     role: 'Academic & Technical Division Member',
     organization: 'HMJ MI POLITEKNIK NEGERI SRIWIJAYA',
     description:
-      'Spearheaded technical campus initiatives, organized university IT competitions, and developed production-ready software solutions for university organizations.',
+      'Coordinated campus technical initiatives, supported national IT-Festival event systems, and built web applications for student organization workflows.',
     tags: [
       { label: 'Node.js', logo: 'assets/logos/nodejs.svg' },
       { label: 'Python', logo: 'assets/logos/python.svg' },
@@ -296,14 +312,14 @@ export const CONFIDANT_EXPERIENCE: ExperienceItem[] = [
   {
     id: 'exp-2',
     commitHash: '1b02d84',
-    branchTag: 'tag: v1.0.0-royal',
+    branchTag: 'tag: v1.0.0',
     period: '2026 — PRESENT',
-    arcanaName: 'FAITH // MOTION & VFX UNIT',
+    arcanaName: 'FAITH • MOTION & VFX UNIT',
     rank: 10,
     role: 'Motion Graphics & VFX Editor',
     organization: 'HMJ MI POLITEKNIK NEGERI SRIWIJAYA',
     description:
-      'Produced cinematic event teasers, 3D broadcast bumpers, procedural particle simulations, and high-impact visual compositing for university events.',
+      'Produced event opening bumpers, 3D title sequences, particle compositing, and video edits for official university and student organization events.',
     tags: [
       { label: 'After Effects', logo: 'assets/logos/aftereffects.svg' },
       { label: 'Premiere Pro', logo: 'assets/logos/premierepro.svg' },

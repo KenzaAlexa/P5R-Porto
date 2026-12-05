@@ -1,14 +1,29 @@
 /* ==========================================================================
-   PERSONA 5 ROYAL — FULL GAME ENGINE & ANIME UI DESIGN SYSTEM
-   Authentic Torn Paper Polygons, Slanted Menu Blades, Halftones, Mobile Ready
+   PERSONA 5 ROYAL — 100% GAME-ACCURATE TYPOGRAPHY & FULL-EFFECT DESIGN SYSTEM
    ========================================================================== */
+
+@font-face {
+  font-family: 'P5Hatty';
+  src: url('/assets/fonts/p5hatty.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Persona5Main';
+  src: url('/assets/fonts/Persona5main.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root,
 [data-theme='phantom'] {
   --p5-red: #e60012;
   --p5-red-bright: #ff1e2d;
   --p5-red-dark: #8c000b;
-  --p5-red-glow: rgba(230, 0, 18, 0.55);
+  --p5-red-glow: rgba(230, 0, 18, 0.65);
   --p5-black: #08080a;
   --p5-charcoal: #121216;
   --p5-white: #f8f5ee;
@@ -22,7 +37,7 @@
   --p5-red: #1d4ed8;
   --p5-red-bright: #3b82f6;
   --p5-red-dark: #1e3a8a;
-  --p5-red-glow: rgba(37, 99, 235, 0.6);
+  --p5-red-glow: rgba(37, 99, 235, 0.7);
   --p5-black: #030614;
   --p5-charcoal: #0a122a;
   --p5-white: #f2f7ff;
@@ -69,9 +84,18 @@ body {
   border: 1px solid var(--p5-white);
 }
 
-/* ==========================================================================
-   TYPOGRAPHY
-   ========================================================================== */
+/* Typography — Clean balanced display & P5 Hatty accents */
+.font-p5-menu {
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.font-p5-hatty {
+  font-family: 'P5Hatty', 'Anton', sans-serif;
+  letter-spacing: 0.03em;
+}
+
 .font-display {
   font-family: 'Anton', 'Bebas Neue', sans-serif;
   text-transform: uppercase;
@@ -88,30 +112,15 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* ==========================================================================
-   AUTHENTIC PERSONA 5 JAGGED POLYGONS ("ROBEKAN" & CUTOUTS)
-   ========================================================================== */
-.p5-torn-panel {
-  clip-path: polygon(
-    0% 2.5%, 14% 0%, 28% 2%, 52% 0%, 76% 2.5%, 98% 0%,
-    100% 18%, 98.5% 45%, 100% 72%, 97.5% 98%,
-    82% 100%, 58% 97.5%, 32% 100%, 10% 98%, 0% 100%,
-    1.5% 68%, 0% 36%
-  );
-}
-
-.p5-blade {
-  clip-path: polygon(3% 0%, 100% 5%, 96% 95%, 0% 100%);
-}
-
-.p5-speech-poly {
-  clip-path: polygon(
-    2% 4%, 98% 0%, 100% 82%, 22% 84%, 13% 100%, 14% 84%, 0% 86%
-  );
+/* Solid Crisp Readability Card */
+.p5-solid-card {
+  background: rgba(8, 8, 11, 0.94);
+  border: 3.5px solid var(--p5-white);
+  box-shadow: 9px 9px 0 var(--p5-red), 13px 13px 0 #000;
 }
 
 .p5-halftone-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.4px, transparent 1.4px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.4px, transparent 1.4px);
   background-size: 9px 9px;
 }
 
@@ -123,10 +132,10 @@ body {
 .p5-anime-speedlines {
   background: repeating-linear-gradient(
     -15deg,
-    transparent 0 14px,
-    rgba(255, 255, 255, 0.04) 14px 16px,
-    transparent 16px 34px,
-    rgba(230, 0, 18, 0.07) 34px 37px
+    transparent 0 15px,
+    rgba(255, 255, 255, 0.045) 15px 17px,
+    transparent 17px 34px,
+    rgba(230, 0, 18, 0.08) 34px 37px
   );
 }
 
@@ -144,11 +153,20 @@ body {
 }
 
 .p5-stripes-anim {
-  animation: p5ScrollStripes 2.6s linear infinite;
+  animation: p5ScrollStripes 2.4s linear infinite;
+}
+
+@keyframes p5VignettePulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.92; }
+}
+
+.p5-vignette-pulse {
+  animation: p5VignettePulse 2.8s ease-in-out infinite;
 }
 
 /* ==========================================================================
-   P5R COMMAND BUTTONS
+   ROCK-SOLID P5R COMMAND BUTTONS (NEVER VANISH ON CLICK OR HOVER)
    ========================================================================== */
 .p5-cmd-btn {
   position: relative;
@@ -158,44 +176,98 @@ body {
   gap: 8px;
   padding: 13px 24px;
   font-family: 'Anton', sans-serif;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #fff;
-  background: var(--p5-red);
-  border: none;
+  color: #ffffff;
+  background-color: var(--p5-red);
+  border: 3px solid var(--p5-white);
+  box-shadow: 6px 6px 0 #000000;
+  transform: skewX(-10deg);
   cursor: pointer;
-  clip-path: polygon(4% 0%, 100% 7%, 96% 96%, 0% 91%);
-  filter: drop-shadow(5px 5px 0 #000) drop-shadow(-2px -2px 0 #fff);
-  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, color 0.14s ease;
+  user-select: none;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.14s ease,
+    color 0.14s ease,
+    box-shadow 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.p5-cmd-btn > * {
+  transform: skewX(10deg);
+  position: relative;
+  z-index: 2;
 }
 
 .p5-cmd-btn:hover {
-  background: var(--p5-white);
-  color: var(--p5-black);
-  transform: scale(1.05) rotate(-1.2deg);
-  filter: drop-shadow(7px 7px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #000);
+  background-color: var(--p5-white);
+  color: #08080a;
+  border-color: var(--p5-red);
+  box-shadow: 8px 8px 0 var(--p5-red);
+  transform: skewX(-10deg) translate(-2px, -2px);
 }
 
 .p5-cmd-btn:active {
-  transform: scale(0.95);
+  background-color: var(--p5-gold) !important;
+  color: #08080a !important;
+  border-color: #000000 !important;
+  box-shadow: 3px 3px 0 var(--p5-red) !important;
+  transform: skewX(-10deg) translate(2px, 2px) scale(0.97) !important;
 }
 
 .p5-cmd-btn-black {
-  background: var(--p5-black);
-  color: var(--p5-white);
-  filter: drop-shadow(5px 5px 0 var(--p5-red)) drop-shadow(2px 2px 0 #fff);
+  background-color: #08080a;
+  color: #ffffff;
+  border-color: var(--p5-white);
+  box-shadow: 6px 6px 0 var(--p5-red);
 }
 
 .p5-cmd-btn-black:hover {
-  background: var(--p5-gold);
-  color: var(--p5-black);
-  filter: drop-shadow(7px 7px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #000);
+  background-color: var(--p5-gold);
+  color: #08080a;
+  border-color: #08080a;
+  box-shadow: 8px 8px 0 var(--p5-red);
+}
+
+/* Bright white social SVG icons on dark backgrounds, dark on gold hover */
+.p5-social-icon {
+  filter: brightness(0) invert(1);
+  transition: filter 0.14s ease;
+}
+
+.p5-cmd-btn-black:hover .p5-social-icon {
+  filter: none;
+}
+
+.p5-cmd-btn-gold {
+  background-color: var(--p5-gold);
+  color: #08080a;
+  border-color: #08080a;
+  box-shadow: 6px 6px 0 var(--p5-red);
+}
+
+.p5-cmd-btn-gold:hover {
+  background-color: var(--p5-white);
+  color: #08080a;
+  border-color: var(--p5-red);
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.p5-hud-btn {
+  padding: 9px 15px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 780px) {
+  .p5-hud-btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
 }
 
 /* ==========================================================================
-   FULL-SCREEN GAME SHELL LAYOUT + MOBILE COMPATIBILITY
+   FULL-SCREEN GAME SHELL LAYOUT (PROPORTIONAL DESKTOP + CRISP MOBILE)
    ========================================================================== */
 .p5-game-viewport {
   position: relative;
@@ -210,34 +282,42 @@ body {
 .p5-stage-workspace {
   position: relative;
   flex: 1;
-  max-width: 1420px;
+  max-width: 1520px;
   width: 100%;
   margin: 0 auto;
-  padding: 102px 26px 80px 26px;
+  padding: 112px 36px 86px 28px;
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .p5-stage-workspace {
+    grid-template-columns: 250px minmax(0, 1fr);
+    padding: 102px 20px 84px 18px;
+    gap: 24px;
+  }
 }
 
 @media (max-width: 1020px) {
   .p5-stage-workspace {
     grid-template-columns: minmax(0, 1fr);
-    padding: 86px 14px 102px 14px;
-    gap: 16px;
+    padding: 86px 14px 104px 14px;
+    gap: 18px;
   }
 }
 
-/* Orbit tech badges responsive tuning */
-.p5-orbit-badge {
-  position: absolute;
-  transform: translateZ(52px);
-  z-index: 20;
-}
-
-@media (max-width: 640px) {
-  .p5-orbit-badge {
-    transform: translateZ(34px) scale(0.88);
+@media (max-width: 520px) {
+  .p5-wildcard-box {
+    height: 360px !important;
+  }
+  .p5-cutin-vertical {
+    display: none !important;
+  }
+  .p5-cutin-banner {
+    padding: 18px 16px !important;
+    gap: 12px !important;
   }
 }
 

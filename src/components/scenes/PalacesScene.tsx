@@ -20,17 +20,25 @@ export const PalacesScene: React.FC = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
         <RansomText text="TARGET PALACES" size="lg" variant="mixed" />
         <span
-          className="font-mono-p5 p5-blade"
-          style={{ background: '#08080A', color: 'var(--p5-gold)', padding: '6px 16px', fontSize: '0.74rem', fontWeight: 800 }}
+          className="font-mono-p5"
+          style={{
+            background: '#08080A',
+            color: 'var(--p5-gold)',
+            border: '2px solid #FFF',
+            padding: '6px 14px',
+            fontSize: '0.74rem',
+            fontWeight: 800,
+            transform: 'skewX(-10deg)',
+          }}
         >
-          ★ 3 TREASURES SECURED
+          ★ 3 PRODUCTION BUILDS
         </span>
       </div>
 
@@ -38,21 +46,19 @@ export const PalacesScene: React.FC = () => {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 275px), 1fr))',
-          gap: '22px',
+          gap: '24px',
         }}
       >
         {PALACE_PROJECTS.map((project, idx) => (
           <motion.div
             key={project.id}
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -6, scale: 1.02 }}
+            whileHover={{ y: -6 }}
             onMouseEnter={() => p5Audio.playHoverTick(620 + idx * 50)}
-            className="p5-torn-panel"
+            className="p5-solid-card"
             style={{
-              background: '#08080A',
-              padding: '16px',
-              filter: 'drop-shadow(9px 9px 0 var(--p5-red)) drop-shadow(-2px -2px 0 #FFF)',
+              padding: '18px',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
@@ -64,11 +70,11 @@ export const PalacesScene: React.FC = () => {
                 background: 'var(--p5-red)',
                 color: '#FFF',
                 padding: '5px 12px',
-                fontSize: '0.66rem',
+                fontSize: '0.68rem',
                 fontWeight: 800,
                 display: 'flex',
                 justifyContent: 'space-between',
-                clipPath: 'polygon(2% 0%, 100% 4%, 98% 100%, 0% 94%)',
+                transform: 'skewX(-6deg)',
               }}
             >
               <span>{project.codeName}</span>
@@ -79,9 +85,9 @@ export const PalacesScene: React.FC = () => {
               onClick={project.hasVideoReel ? openReel : undefined}
               style={{
                 position: 'relative',
-                height: '180px',
+                height: '185px',
                 overflow: 'hidden',
-                clipPath: 'polygon(0 4%, 100% 0, 98% 96%, 2% 100%)',
+                border: '2px solid #FFF',
                 cursor: project.hasVideoReel ? 'pointer' : 'default',
                 background: '#000',
               }}
@@ -104,6 +110,7 @@ export const PalacesScene: React.FC = () => {
                   left: 10,
                   background: '#08080A',
                   color: 'var(--p5-gold)',
+                  border: '1.5px solid #FFF',
                   padding: '3px 10px',
                   fontSize: '0.78rem',
                   transform: 'skewX(-10deg)',
@@ -141,7 +148,6 @@ export const PalacesScene: React.FC = () => {
               )}
             </div>
 
-            {/* Official Logo Tags */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
               {project.tags.map((t) => (
                 <span
@@ -187,7 +193,7 @@ export const PalacesScene: React.FC = () => {
                 className="p5-cmd-btn"
                 style={{ width: '100%' }}
               >
-                <span>INFILTRATE SITE</span>
+                <span>OPEN LIVE PREVIEW</span>
                 <ExternalLink size={16} />
               </a>
             )}
@@ -201,20 +207,16 @@ export const PalacesScene: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
-            className="p5-torn-panel"
-            style={{
-              background: '#08080A',
-              padding: '20px',
-              filter: 'drop-shadow(12px 12px 0 var(--p5-gold)) drop-shadow(-3px -3px 0 var(--p5-red))',
-            }}
+            className="p5-solid-card"
+            style={{ padding: '22px' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
               <div>
                 <div className="font-mono-p5" style={{ color: 'var(--p5-gold)', fontSize: '0.72rem', fontWeight: 800 }}>
-                  [ 🎬 4K CINEMATIC VFX SHOWCASE // ALDINO STUDIOS ]
+                  ★ VFX SHOWCASE — ALDINO STUDIOS
                 </div>
                 <h3 className="font-display" style={{ fontSize: '1.45rem' }}>
-                  3D Sports Event Bumper &amp; CGI Motion Breakdown
+                  3D Sports Event Bumper &amp; Motion Breakdown
                 </h3>
               </div>
               <button
@@ -247,8 +249,15 @@ export const PalacesScene: React.FC = () => {
               {vfxProject.vfxBreakdown?.map((item) => (
                 <span
                   key={item}
-                  className="font-mono-p5 p5-blade"
-                  style={{ background: 'var(--p5-red)', color: '#FFF', padding: '4px 12px', fontSize: '0.72rem' }}
+                  className="font-mono-p5"
+                  style={{
+                    background: 'var(--p5-red)',
+                    color: '#FFF',
+                    border: '1.5px solid #FFF',
+                    padding: '4px 12px',
+                    fontSize: '0.72rem',
+                    transform: 'skewX(-8deg)',
+                  }}
                 >
                   ✦ {item}
                 </span>
