@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence } from 'framer-motion';
-
-interface ClickBurst {
-  id: number;
-  x: number;
-  y: number;
-}
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export const P5Cursor: React.FC = () => {
   const [isPointerFine, setIsPointerFine] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const [bursts, setBursts] = useState<ClickBurst[]>([]);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -42,22 +35,12 @@ export const P5Cursor: React.FC = () => {
       setIsHovering(Boolean(interactive));
     };
 
-    const onClick = (e: MouseEvent) => {
-      const id = Date.now() + Math.random();
-      setBursts((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
-      setTimeout(() => {
-        setBursts((prev) => prev.filter((b) => b.id !== id));
-      }, 450);
-    };
-
     window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mousedown', onClick);
 
     return () => {
       mq.removeEventListener('change', updateMode);
       document.body.classList.remove('p5-custom-cursor-active');
       window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mousedown', onClick);
     };
   }, [cursorX, cursorY]);
 
@@ -117,35 +100,6 @@ export const P5Cursor: React.FC = () => {
           rotate: 45,
         }}
       />
-
-      {/* Comic Click Impact Bursts */}
-      <AnimatePresence>
-        {bursts.map((burst) => (
-          <motion.div
-            key={burst.id}
-            initial={{ scale: 0.3, opacity: 1, rotate: -15 }}
-            animate={{ scale: 2.1, opacity: 0, rotate: 45 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            style={{
-              position: 'fixed',
-              left: burst.x,
-              top: burst.y,
-              translateX: '-50%',
-              translateY: '-50%',
-            }}
-          >
-            <svg width="44" height="44" viewBox="0 0 100 100">
-              <polygon
-                points="50,0 60,36 100,30 68,54 88,94 50,68 12,94 32,54 0,30 40,36"
-                fill="none"
-                stroke="var(--p5-gold)"
-                strokeWidth="7"
-              />
-            </svg>
-          </motion.div>
-        ))}
-      </AnimatePresence>
     </div>
   );
 };

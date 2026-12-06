@@ -240,6 +240,12 @@ body {
   filter: none;
 }
 
+/* Ensures dark brand SVGs (Next.js, Premiere, AE) stand out crisply on dark P5 cards */
+.p5-logo-pop {
+  object-fit: contain;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.72));
+}
+
 .p5-cmd-btn-gold {
   background-color: var(--p5-gold);
   color: #08080a;
@@ -331,6 +337,10 @@ body {
   .p5-highlights-grid {
     grid-template-columns: 1fr;
   }
+}
+
+[data-theme='velvet'] .p5-velvet-hue {
+  filter: hue-rotate(225deg) saturate(1.15) !important;
 }
 
 @media (pointer: fine) {

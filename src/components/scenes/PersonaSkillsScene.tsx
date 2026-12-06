@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import { PERSONA_SKILLS, SkillItem } from '../../data/portfolioData';
-import { P5ElementBadgeSVG } from '../P5AssetsSVG';
+import { P5ElementBadgeSVG, P5ElementIconSVG } from '../P5AssetsSVG';
 import { RansomText } from '../RansomText';
 import { p5Audio } from '../../utils/p5Audio';
 
@@ -47,7 +47,14 @@ export const PersonaSkillsScene: React.FC = () => {
           gap: '14px',
         }}
       >
-        <RansomText text="PERSONA SKILLS" size="lg" variant="mixed" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <RansomText text="PERSONA SKILLS" size="lg" variant="mixed" />
+          <img
+            src="assets/p5r/stock-full.png"
+            alt="Stock Full"
+            style={{ height: '34px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+        </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {FILTERS.map((f) => {
@@ -93,13 +100,13 @@ export const PersonaSkillsScene: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '14px' }}>
             <div
               style={{
-                width: 68,
-                height: 68,
+                width: 76,
+                height: 76,
                 background: '#14141A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: '12px',
+                padding: '10px',
                 border: `2.5px solid ${selected.accentColor}`,
                 boxShadow: '4px 4px 0 var(--p5-red)',
                 transform: 'rotate(-4deg)',
@@ -109,7 +116,8 @@ export const PersonaSkillsScene: React.FC = () => {
               <img
                 src={selected.logo}
                 alt={selected.name}
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                className="p5-logo-pop"
+                style={{ width: '100%', height: '100%' }}
               />
             </div>
 
@@ -127,7 +135,7 @@ export const PersonaSkillsScene: React.FC = () => {
             {selected.description}
           </p>
 
-          {/* Real Production Usage Box (No arbitrary 94% progress bar!) */}
+          {/* Real Production Usage Box with Authentic P5R Badge */}
           <div
             style={{
               background: '#121218',
@@ -135,14 +143,25 @@ export const PersonaSkillsScene: React.FC = () => {
               padding: '10px 14px',
               marginBottom: '18px',
               transform: 'skewX(-6deg)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '10px',
             }}
           >
-            <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
-              ★ PRODUCTION USE CASE
+            <div>
+              <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
+                ★ PRODUCTION USE CASE
+              </div>
+              <div className="font-mono-p5" style={{ fontSize: '0.84rem', color: '#FFF', marginTop: 3 }}>
+                {selected.usageFocus}
+              </div>
             </div>
-            <div className="font-mono-p5" style={{ fontSize: '0.84rem', color: '#FFF', marginTop: 3 }}>
-              {selected.usageFocus}
-            </div>
+            <img
+              src={selected.category === 'vfx' ? 'assets/p5r/technical.png' : 'assets/p5r/critical.png'}
+              alt=""
+              style={{ height: '34px', width: 'auto', flexShrink: 0, filter: 'drop-shadow(2px 2px 0 #000)' }}
+            />
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -202,10 +221,10 @@ export const PersonaSkillsScene: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, transform: 'skewX(6deg)' }}>
                   <div
                     style={{
-                      width: 38,
-                      height: 38,
+                      width: 48,
+                      height: 48,
                       background: '#08080A',
-                      border: '2px solid rgba(255,255,255,0.45)',
+                      border: '2px solid rgba(255,255,255,0.48)',
                       padding: '6px',
                       display: 'flex',
                       alignItems: 'center',
@@ -216,33 +235,54 @@ export const PersonaSkillsScene: React.FC = () => {
                     <img
                       src={skill.logo}
                       alt={skill.name}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                      className="p5-logo-pop"
+                      style={{ width: '100%', height: '100%' }}
                     />
                   </div>
                   <div style={{ minWidth: 0 }}>
-                    <div className="font-display" style={{ fontSize: '1.12rem', lineHeight: 1.1 }}>
+                    <div className="font-display" style={{ fontSize: '1.15rem', lineHeight: 1.1 }}>
                       {skill.name}
                     </div>
-                    <div className="font-mono-p5" style={{ fontSize: '0.66rem', color: isSel ? 'var(--p5-gold)' : '#9CA3AF', marginTop: 2 }}>
-                      {skill.arcana} • {skill.element}
+                    <div
+                      className="font-mono-p5"
+                      style={{
+                        fontSize: '0.72rem',
+                        color: isSel ? 'var(--p5-gold)' : '#CBD5E1',
+                        marginTop: 4,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                      }}
+                    >
+                      <span>{skill.arcana}</span>
+                      <span>•</span>
+                      <P5ElementIconSVG element={skill.element} size={15} color={isSel ? 'var(--p5-gold)' : '#FFFFFF'} />
+                      <span>{skill.element}</span>
                     </div>
                   </div>
                 </div>
 
-                <div
-                  className="font-mono-p5"
-                  style={{
-                    fontSize: '0.68rem',
-                    fontWeight: 800,
-                    color: '#08080A',
-                    background: 'var(--p5-gold)',
-                    padding: '3px 8px',
-                    flexShrink: 0,
-                    transform: 'skewX(6deg)',
-                    border: '1.5px solid #000',
-                  }}
-                >
-                  {skill.tier.split(' ')[0]}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0, transform: 'skewX(6deg)' }}>
+                  {isSel && (
+                    <img
+                      src="assets/p5r/next-badge.png"
+                      alt="Active"
+                      style={{ height: '24px', width: 'auto' }}
+                    />
+                  )}
+                  <div
+                    className="font-mono-p5"
+                    style={{
+                      fontSize: '0.68rem',
+                      fontWeight: 800,
+                      color: '#08080A',
+                      background: 'var(--p5-gold)',
+                      padding: '3px 8px',
+                      border: '1.5px solid #000',
+                    }}
+                  >
+                    {skill.tier.split(' ')[0]}
+                  </div>
                 </div>
               </motion.button>
             );

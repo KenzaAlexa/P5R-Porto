@@ -4,6 +4,7 @@ import { Volume2, VolumeX, Sparkles, Menu, X, Music } from 'lucide-react';
 import { GAME_SCENES, SceneId } from '../data/portfolioData';
 import { p5Audio } from '../utils/p5Audio';
 import { P5NeonPrismSVG } from './P5AssetsSVG';
+import { P5DayBadge, P5SpriteDigits, P5TimeBadge, P5WeatherBadge } from './P5SpriteAssets';
 
 const P5ComicWord: React.FC<{
   text: string;
@@ -79,9 +80,8 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
   const now = new Date();
   const month = String(now.getMonth() + 1);
   const day = String(now.getDate()).padStart(2, '0');
-  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
+  const weekdayIdx = now.getDay();
   const hr = now.getHours();
-  const slot = hr < 12 ? 'MORNING' : hr < 17 ? 'AFTER SCHOOL' : hr < 21 ? 'EVENING' : 'LATE NIGHT';
 
   const currentMeta = GAME_SCENES.find((s) => s.id === activeScene) || GAME_SCENES[0];
 
@@ -102,7 +102,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
           gap: '10px',
         }}
       >
-        {/* TOP-LEFT: Date & Active Scene Stamp */}
+        {/* TOP-LEFT: Authentic P5R Sprite Date, Weather, Weekday & Time-of-Day HUD */}
         <motion.div
           initial={{ x: -40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
@@ -113,87 +113,24 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
             style={{
               cursor: 'pointer',
               position: 'relative',
-              padding: '4px 10px',
+              padding: '2px 6px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'flex-start',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', lineHeight: 0.85, position: 'relative' }}>
-              <span
-                className="font-display"
-                style={{
-                  fontSize: 'clamp(1.6rem, 3.6vw, 2.3rem)',
-                  color: '#FFFFFF',
-                  WebkitTextStroke: '2px #000',
-                  textShadow: '4px 4px 0 #000',
-                  transform: 'rotate(-10deg)',
-                  display: 'inline-block',
-                }}
-              >
-                {month}
-              </span>
-              <span
-                className="font-display"
-                style={{
-                  fontSize: 'clamp(1.75rem, 3.8vw, 2.5rem)',
-                  color: 'var(--p5-red)',
-                  WebkitTextStroke: '1.5px #FFF',
-                  margin: '0 2px',
-                  transform: 'rotate(8deg)',
-                  display: 'inline-block',
-                }}
-              >
-                /
-              </span>
-              <span
-                className="font-display"
-                style={{
-                  fontSize: 'clamp(1.6rem, 3.6vw, 2.3rem)',
-                  color: '#FFFFFF',
-                  WebkitTextStroke: '2px #000',
-                  textShadow: '4px 4px 0 var(--p5-red)',
-                  transform: 'rotate(-6deg)',
-                  display: 'inline-block',
-                }}
-              >
-                {day}
-              </span>
-              <span
-                style={{
-                  marginLeft: '8px',
-                  width: 24,
-                  height: 24,
-                  borderRadius: '50%',
-                  background: '#FFFFFF',
-                  color: '#000',
-                  border: '2.5px solid #000',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '0.85rem',
-                  boxShadow: '3px 3px 0 var(--p5-red)',
-                }}
-              >
-                ☀
-              </span>
+            {/* Real P5R Digits + Weather Icon */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <P5SpriteDigits value={`${month}/${day}`} height="clamp(24px, 3.8vw, 38px)" gap={1} />
+              <P5WeatherBadge hour={hr} height="clamp(22px, 3vw, 28px)" />
             </div>
 
-            <div
-              className="font-display"
-              style={{
-                marginTop: '3px',
-                background: '#08080A',
-                color: '#FFFFFF',
-                border: '2px solid #FFFFFF',
-                boxShadow: '4px 4px 0 var(--p5-red)',
-                padding: '1px 10px',
-                fontSize: '0.76rem',
-                letterSpacing: '0.08em',
-                transform: 'skewX(-12deg) rotate(-3deg)',
-              }}
-            >
-              {weekday} <span className="p5-hide-sm" style={{ color: 'var(--p5-gold)' }}>• {slot}</span>
+            {/* Real P5R Day-of-Week Sticker + Japanese Time Badge */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+              <P5DayBadge dayIndex={weekdayIdx} height="clamp(24px, 3.2vw, 32px)" />
+              <span className="p5-hide-sm">
+                <P5TimeBadge hour={hr} height={24} />
+              </span>
             </div>
           </div>
 
@@ -220,7 +157,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
           </motion.div>
         </motion.div>
 
-        {/* TOP-RIGHT: Clean Action Controls (Hidden clutter on tiny phones, BGM moved inside drawer on mobile!) */}
+        {/* TOP-RIGHT: Clean Action Controls */}
         <div
           style={{
             pointerEvents: 'auto',
@@ -236,8 +173,12 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
             className="p5-cmd-btn p5-cmd-btn-gold p5-hud-btn"
             title="Execute All-Out Attack Cut-In!"
           >
-            <span>★</span>
-            <span className="p5-hide-sm">ALL-OUT</span>
+            <img
+              src="assets/p5r/all-out-jp.png"
+              alt="総攻撃"
+              style={{ height: '24px', width: 'auto', objectFit: 'contain' }}
+            />
+            <span className="p5-hide-sm">SHOWTIME</span>
           </button>
 
           <button
@@ -288,7 +229,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
         </div>
       </header>
 
-      {/* MOBILE FULLSCREEN PAUSE MENU (zIndex: 5200 ABOVE header -> ZERO double X button!) */}
+      {/* MOBILE FULLSCREEN PAUSE MENU WITH REAL P5R SHIBUYA WALLPAPER & LIGHTNING */}
       <AnimatePresence>
         {mobileMenu && (
           <motion.div
@@ -308,42 +249,46 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               padding: '22px 18px 26px',
             }}
           >
-            {/* Crimson Glow + Swirling Starburst Wallpaper */}
-            <div
+            {/* User's Authentic Shibuya Cityscape + Starburst Wallpaper */}
+            <img
+              src="assets/p5r/p5-shibuya-wallpaper.jpg"
+              alt=""
+              aria-hidden="true"
               style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'radial-gradient(circle at 12% 35%, rgba(230,0,18,0.85), transparent 55%)',
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                opacity: 0.52,
                 pointerEvents: 'none',
                 zIndex: 0,
               }}
             />
-            <svg
-              width="100%"
-              height="100%"
-              viewBox="0 0 600 900"
-              preserveAspectRatio="xMidYMid slice"
-              style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0, opacity: 0.72 }}
-            >
-              <g transform="translate(460, 420)">
-                {[780, 680, 580, 480, 390, 300, 220, 140, 70].map((r, i) => {
-                  const pts = Array.from({ length: 14 }, (_, k) => {
-                    const rad = k % 2 === 0 ? r : r * 0.56;
-                    const ang = (k * Math.PI) / 7 + i * 0.14;
-                    return `${Math.cos(ang) * rad},${Math.sin(ang) * rad}`;
-                  }).join(' ');
-                  return (
-                    <polygon
-                      key={r}
-                      points={pts}
-                      fill={i % 2 === 0 ? '#FFFFFF' : '#08080A'}
-                      stroke="#000"
-                      strokeWidth="3"
-                    />
-                  );
-                })}
-              </g>
-            </svg>
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                background: 'radial-gradient(circle at 12% 35%, rgba(230,0,18,0.75), rgba(8,8,10,0.65) 68%)',
+                pointerEvents: 'none',
+                zIndex: 0,
+              }}
+            />
+            <img
+              src="assets/p5r/p5-lightning-crack.png"
+              alt=""
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '-18px',
+                top: '0',
+                height: '100%',
+                width: 'auto',
+                opacity: 0.85,
+                pointerEvents: 'none',
+                zIndex: 1,
+              }}
+            />
 
             {/* Joker Comic Silhouette */}
             <img
@@ -362,7 +307,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               }}
             />
 
-            {/* Top Header Row — Single X Close Button + Purposeful Badge */}
+            {/* Top Header Row */}
             <div
               style={{
                 position: 'relative',
@@ -409,19 +354,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div
-                  className="font-display"
-                  style={{
-                    fontSize: '2.6rem',
-                    lineHeight: 0.85,
-                    color: '#FFFFFF',
-                    WebkitTextStroke: '3px #000',
-                    textShadow: '5px 5px 0 var(--p5-red)',
-                    transform: 'rotate(-8deg)',
-                  }}
-                >
-                  01
-                </div>
+                <P5SpriteDigits value={String(GAME_SCENES.findIndex((g) => g.id === activeScene) + 1).padStart(2, '0')} height={38} />
                 <button
                   onClick={() => {
                     p5Audio.playMenuSelect();
@@ -436,7 +369,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               </div>
             </div>
 
-            {/* Center: Staggered Hugged Comic Menu Words */}
+            {/* Center: Staggered Comic Menu Words */}
             <div
               style={{
                 position: 'relative',
@@ -517,7 +450,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
               })}
             </div>
 
-            {/* Bottom Controls inside Mobile Menu (BGM + Theme Switch + COMMAND Label) */}
+            {/* Bottom Controls inside Mobile Menu */}
             <div
               style={{
                 position: 'relative',
@@ -529,7 +462,7 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                 flexWrap: 'wrap',
               }}
             >
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
                 <button
                   onClick={onToggleBGM}
                   className={`p5-cmd-btn ${bgmOn ? '' : 'p5-cmd-btn-black'}`}
@@ -549,6 +482,11 @@ export const P5GameHUD: React.FC<P5GameHUDProps> = ({
                   <Sparkles size={14} color="var(--p5-gold)" />
                   <span>{theme === 'phantom' ? 'PHANTOM' : 'VELVET'}</span>
                 </button>
+                <img
+                  src="assets/p5r/ps-buttons.png"
+                  alt="Controls"
+                  style={{ height: '26px', width: 'auto', filter: 'drop-shadow(2px 2px 0 #000)' }}
+                />
               </div>
 
               <div style={{ textAlign: 'right', transform: 'rotate(-4deg)' }}>
@@ -622,20 +560,30 @@ export const P5MenuSidebar: React.FC<{
         zIndex: 20,
       }}
     >
-      <div
-        className="font-display"
-        style={{
-          fontSize: '1.15rem',
-          color: '#FFFFFF',
-          background: '#08080A',
-          border: '3px solid #FFF',
-          padding: '4px 14px',
-          transform: 'rotate(-4deg)',
-          marginBottom: '6px',
-          boxShadow: '5px 5px 0 var(--p5-red)',
-        }}
-      >
-        COMMAND SELECT
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+        <div
+          className="font-display"
+          style={{
+            fontSize: '1.15rem',
+            color: '#FFFFFF',
+            background: '#08080A',
+            border: '3px solid #FFF',
+            padding: '4px 14px',
+            transform: 'rotate(-4deg)',
+            boxShadow: '5px 5px 0 var(--p5-red)',
+          }}
+        >
+          COMMAND SELECT
+        </div>
+        <img
+          src="assets/p5r/joker-mask-icon.png"
+          alt=""
+          style={{
+            height: '32px',
+            width: 'auto',
+            filter: 'drop-shadow(2px 2px 0 var(--p5-red)) drop-shadow(3px 3px 0 #000)',
+          }}
+        />
       </div>
 
       {GAME_SCENES.map((scene, idx) => {
@@ -721,6 +669,30 @@ export const P5MenuSidebar: React.FC<{
           </motion.button>
         );
       })}
+
+      {/* Authentic PlayStation Control Hint Strip from Sheet 3 */}
+      <div
+        style={{
+          marginTop: '8px',
+          padding: '6px 10px',
+          background: 'rgba(8, 8, 11, 0.9)',
+          border: '2px solid rgba(255,255,255,0.35)',
+          boxShadow: '4px 4px 0 #000',
+          transform: 'skewX(-8deg)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+        }}
+      >
+        <img
+          src="assets/p5r/ps-buttons.png"
+          alt="Controls"
+          style={{ height: '22px', width: 'auto', transform: 'skewX(8deg)' }}
+        />
+        <span className="font-mono-p5" style={{ fontSize: '0.62rem', color: 'var(--p5-gold)', fontWeight: 800, transform: 'skewX(8deg)' }}>
+          [1-6]
+        </span>
+      </div>
     </aside>
   );
 };

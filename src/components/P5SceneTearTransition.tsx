@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { PhantomThievesLogoSVG, P5StarBurstSVG } from './P5AssetsSVG';
+import { PhantomThievesLogoSVG } from './P5AssetsSVG';
 
 interface P5SceneTearTransitionProps {
   active: boolean;
@@ -8,8 +8,9 @@ interface P5SceneTearTransitionProps {
 }
 
 /**
- * Clean, Snappy Diagonal Black & Crimson Polygon Split Wipe for Page Transitions
- * (Critical Eye-Tear Strips are reserved exclusively for Showtime / All-Out Attack!)
+ * Clean, Snappy Diagonal Black & Crimson Split Wipe for Page Transitions
+ * Featuring the user's authentic P5R Lightning Crack & "TAKE YOUR TIME" loading stamp.
+ * (The single Showtime tear strip is reserved exclusively for Showtime / All-Out Attack!)
  */
 export const P5SceneTearTransition: React.FC<P5SceneTearTransitionProps> = ({
   active,
@@ -92,11 +93,21 @@ export const P5SceneTearTransition: React.FC<P5SceneTearTransitionProps> = ({
             }}
           >
             <div style={{ position: 'relative' }}>
-              <PhantomThievesLogoSVG size={120} />
-              <div style={{ position: 'absolute', top: -18, right: -24 }}>
-                <P5StarBurstSVG size={48} fill="var(--p5-gold)" stroke="#000" />
-              </div>
+              <PhantomThievesLogoSVG size={115} />
+              <img
+                src="assets/p5r/joker-mask-icon.png"
+                alt=""
+                style={{
+                  position: 'absolute',
+                  top: -16,
+                  right: -28,
+                  height: '32px',
+                  width: 'auto',
+                  filter: 'drop-shadow(3px 3px 0 var(--p5-red)) drop-shadow(4px 4px 0 #000)',
+                }}
+              />
             </div>
+
             <div
               className="font-display"
               style={{
@@ -112,6 +123,16 @@ export const P5SceneTearTransition: React.FC<P5SceneTearTransitionProps> = ({
             >
               {sceneLabel}
             </div>
+
+            <img
+              src="assets/p5r/take-your-time.png"
+              alt="Take Your Time"
+              style={{
+                height: '30px',
+                width: 'auto',
+                filter: 'drop-shadow(3px 3px 0 #000)',
+              }}
+            />
           </motion.div>
         </motion.div>
       )}

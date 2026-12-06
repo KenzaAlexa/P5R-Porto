@@ -10,7 +10,6 @@ import {
   TECH_LOGOS,
 } from '../../data/portfolioData';
 import { RansomText } from '../RansomText';
-import { P5StarBurstSVG } from '../P5AssetsSVG';
 import { Joker3DCardStage } from '../Joker3DCardStage';
 import { p5Audio } from '../../utils/p5Audio';
 import { SceneId } from '../MetaverseScene3D';
@@ -91,7 +90,15 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
         {/* LEFT: Big Hero Headline + Solid Bio + Real Featured Build Screenshot Spotlight */}
         <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <P5StarBurstSVG size={28} fill="var(--p5-gold)" stroke="#000" />
+            <img
+              src="assets/p5r/joker-mask-icon.png"
+              alt=""
+              style={{
+                height: '32px',
+                width: 'auto',
+                filter: 'drop-shadow(2px 2px 0 var(--p5-red)) drop-shadow(3px 3px 0 #000)',
+              }}
+            />
             <span
               className="font-mono-p5"
               style={{
@@ -167,6 +174,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
           {/* Action Buttons */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '2px' }}>
             <button onClick={() => onNavigate('calling')} className="p5-cmd-btn">
+              <img src="assets/p5r/talk.png" alt="" style={{ height: '26px', width: 'auto' }} />
               <span>CONTACT ME</span>
               <ArrowRight size={17} />
             </button>
@@ -177,11 +185,12 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
               }
               className="p5-cmd-btn p5-cmd-btn-gold"
             >
-              <span>★ ALL-OUT CUT-IN</span>
+              <img src="assets/p5r/all-out-jp.png" alt="総攻撃" style={{ height: '26px', width: 'auto' }} />
+              <span>SHOWTIME CUT-IN</span>
             </button>
           </div>
 
-          {/* Featured Build Spotlight — Uses REAL PROJECT SCREENSHOT instead of Joker! */}
+          {/* Featured Build Spotlight — Uses REAL PROJECT SCREENSHOT + P5R Stickers */}
           <div
             style={{
               marginTop: '6px',
@@ -226,18 +235,25 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                   flexWrap: 'wrap',
                 }}
               >
-                <span
-                  className="font-display"
-                  style={{
-                    background: 'var(--p5-gold)',
-                    color: '#000',
-                    padding: '2px 10px',
-                    fontSize: '0.84rem',
-                    transform: 'skewX(-10deg)',
-                  }}
-                >
-                  ★ FEATURED BUILD ({spotIdx + 1}/{PALACE_PROJECTS.length})
-                </span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <img
+                    src="assets/p5r/bonus.png"
+                    alt="Bonus"
+                    style={{ height: '28px', width: 'auto', filter: 'drop-shadow(2px 2px 0 #000)' }}
+                  />
+                  <span
+                    className="font-display"
+                    style={{
+                      background: 'var(--p5-gold)',
+                      color: '#000',
+                      padding: '3px 11px',
+                      fontSize: '0.88rem',
+                      transform: 'skewX(-10deg)',
+                    }}
+                  >
+                    FEATURED ({spotIdx + 1}/{PALACE_PROJECTS.length})
+                  </span>
+                </div>
 
                 <button
                   onClick={() => {
@@ -270,7 +286,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                 {featuredSpot.description}
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
                 {featuredSpot.liveUrl ? (
                   <a
                     href={featuredSpot.liveUrl}
@@ -280,6 +296,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                     className="p5-cmd-btn"
                     style={{ padding: '7px 14px', fontSize: '0.8rem' }}
                   >
+                    <img src="assets/p5r/check.png" alt="" style={{ height: '21px', width: 'auto' }} />
                     <span>OPEN LIVE SITE</span>
                     <ExternalLink size={14} />
                   </a>
@@ -289,6 +306,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                     className="p5-cmd-btn"
                     style={{ padding: '7px 14px', fontSize: '0.8rem' }}
                   >
+                    <img src="assets/p5r/check.png" alt="" style={{ height: '21px', width: 'auto' }} />
                     <span>WATCH IN PALACES ▶</span>
                   </button>
                 )}
@@ -452,6 +470,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
             className="p5-cmd-btn p5-cmd-btn-black"
             style={{ padding: '9px 18px', fontSize: '0.88rem' }}
           >
+            <img src="assets/p5r/change-arrow.png" alt="" style={{ height: '24px', width: 'auto' }} />
             <RefreshCw size={15} />
             <span>{isFlipped ? 'RETURN TO REAL FORM' : 'SUMMON 3D JOKER (REN AMAMIYA)'}</span>
           </button>
@@ -463,7 +482,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
               flexWrap: 'wrap',
               justifyContent: 'center',
               gap: '10px',
-              maxWidth: '400px',
+              maxWidth: '460px',
             }}
           >
             {CORE_STACK_PILLS.map((tech) => (
@@ -477,16 +496,16 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
                   color: '#FFF',
                   border: `2px solid ${tech.color}`,
                   boxShadow: '3px 3px 0 #000',
-                  padding: '5px 11px',
-                  fontSize: '0.72rem',
+                  padding: '6px 13px',
+                  fontSize: '0.8rem',
                   fontWeight: 800,
                   transform: 'skewX(-8deg)',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '7px',
+                  gap: '8px',
                 }}
               >
-                <img src={tech.logo} alt={tech.label} width={16} height={16} style={{ objectFit: 'contain' }} />
+                <img src={tech.logo} alt={tech.label} width={22} height={22} className="p5-logo-pop" />
                 <span>{tech.label}</span>
               </motion.div>
             ))}
@@ -494,7 +513,7 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
         </div>
       </div>
 
-      {/* ZONE 2: P5 SOCIAL STATS STAR (Crisp Readable Labels!) + SYMMETRIC 2x2 FACTUAL SUMMARY */}
+      {/* ZONE 2: P5 SOCIAL STATS STAR + SYMMETRIC 2x2 FACTUAL SUMMARY */}
       <div
         className="p5-solid-card"
         style={{
@@ -503,103 +522,131 @@ export const StatusScene: React.FC<StatusSceneProps> = ({
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '28px',
           alignItems: 'center',
+          position: 'relative',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <svg viewBox="0 0 350 310" width="250" style={{ overflow: 'visible', maxWidth: '100%' }}>
-            <polygon points={outerPts} fill="#08080A" stroke="#FFFFFF" strokeWidth="2.5" />
-            <polygon points={midPts} fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="4 4" />
-            <motion.polygon
-              initial={{ scale: 0.2, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.7, type: 'spring' }}
-              style={{ transformOrigin: `${cx}px ${cy}px` }}
-              points={fillPts}
-              fill="rgba(230,0,18,0.65)"
-              stroke="var(--p5-gold)"
-              strokeWidth="3"
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <img
+              src="assets/p5r/level-up.png"
+              alt="Max Level Up!"
+              style={{ height: '38px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
             />
-            {SOCIAL_STATS.map((s, i) => {
-              const p = pt(i, s.value / 100);
-              const lp = pt(i, 1.32);
-              return (
-                <g key={s.label}>
-                  <circle cx={p.x} cy={p.y} r={hoveredStat === i ? 7 : 5} fill="var(--p5-gold)" stroke="#000" strokeWidth="2" />
-                  <text
-                    x={lp.x}
-                    y={lp.y}
-                    textAnchor="middle"
-                    dominantBaseline="middle"
-                    fill={hoveredStat === i ? 'var(--p5-gold)' : '#FFFFFF'}
-                    stroke="#000000"
-                    strokeWidth="4"
-                    style={{
-                      paintOrder: 'stroke',
-                      fontFamily: "'Anton', sans-serif",
-                      fontSize: '15px',
-                      letterSpacing: '0.05em',
-                    }}
-                  >
-                    {s.label.toUpperCase()}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+            <span className="font-mono-p5" style={{ fontSize: '0.72rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
+              SOCIAL PARAMETERS
+            </span>
+          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1 1 200px', width: '100%' }}>
-            {SOCIAL_STATS.map((s, i) => (
-              <div
-                key={s.label}
-                onMouseEnter={() => {
-                  setHoveredStat(i);
-                  p5Audio.playHoverTick(680 + i * 40);
-                }}
-                onMouseLeave={() => setHoveredStat(null)}
-                className="font-mono-p5"
-                style={{
-                  background: hoveredStat === i ? 'var(--p5-red)' : '#121218',
-                  border: '1.5px solid rgba(255,255,255,0.28)',
-                  padding: '6px 12px',
-                  fontSize: '0.76rem',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  transform: 'skewX(-6deg)',
-                  cursor: 'pointer',
-                }}
-              >
-                <span style={{ fontWeight: 800 }}>{s.label.toUpperCase()}</span>
-                <span style={{ color: 'var(--p5-gold)', fontWeight: 800 }}>{s.rank}</span>
-              </div>
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <svg viewBox="0 0 350 310" width="250" style={{ overflow: 'visible', maxWidth: '100%' }}>
+              <polygon points={outerPts} fill="#08080A" stroke="#FFFFFF" strokeWidth="2.5" />
+              <polygon points={midPts} fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="4 4" />
+              <motion.polygon
+                initial={{ scale: 0.2, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.7, type: 'spring' }}
+                style={{ transformOrigin: `${cx}px ${cy}px` }}
+                points={fillPts}
+                fill="rgba(230,0,18,0.65)"
+                stroke="var(--p5-gold)"
+                strokeWidth="3"
+              />
+              {SOCIAL_STATS.map((s, i) => {
+                const p = pt(i, s.value / 100);
+                const lp = pt(i, 1.32);
+                return (
+                  <g key={s.label}>
+                    <circle cx={p.x} cy={p.y} r={hoveredStat === i ? 7 : 5} fill="var(--p5-gold)" stroke="#000" strokeWidth="2" />
+                    <text
+                      x={lp.x}
+                      y={lp.y}
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fill={hoveredStat === i ? 'var(--p5-gold)' : '#FFFFFF'}
+                      stroke="#000000"
+                      strokeWidth="4"
+                      style={{
+                        paintOrder: 'stroke',
+                        fontFamily: "'Anton', sans-serif",
+                        fontSize: '15px',
+                        letterSpacing: '0.05em',
+                      }}
+                    >
+                      {s.label.toUpperCase()}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: '1 1 200px', width: '100%' }}>
+              {SOCIAL_STATS.map((s, i) => (
+                <div
+                  key={s.label}
+                  onMouseEnter={() => {
+                    setHoveredStat(i);
+                    p5Audio.playHoverTick(680 + i * 40);
+                  }}
+                  onMouseLeave={() => setHoveredStat(null)}
+                  className="font-mono-p5"
+                  style={{
+                    background: hoveredStat === i ? 'var(--p5-red)' : '#121218',
+                    border: '1.5px solid rgba(255,255,255,0.28)',
+                    padding: '6px 12px',
+                    fontSize: '0.76rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    transform: 'skewX(-6deg)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <span style={{ fontWeight: 800 }}>{s.label.toUpperCase()}</span>
+                  <span style={{ color: 'var(--p5-gold)', fontWeight: 800 }}>{s.rank}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Symmetric 2x2 Grounded Cards (Zero orphan card gap!) */}
-        <div className="p5-highlights-grid">
-          {GROUNDED_HIGHLIGHTS.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              whileHover={{ scale: 1.04, y: -3 }}
-              style={{
-                background: idx % 2 === 0 ? 'var(--p5-red)' : '#121218',
-                border: '2.5px solid #FFFFFF',
-                boxShadow: '5px 5px 0 #000',
-                padding: '15px 16px',
-                transform: 'skewX(-5deg)',
-              }}
-            >
-              <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
-                ★ {item.label}
-              </div>
-              <div className="font-display" style={{ fontSize: '1.3rem', color: '#FFF', marginTop: 4 }}>
-                {item.value}
-              </div>
-              <div className="font-mono-p5" style={{ fontSize: '0.7rem', color: '#E5E7EB', marginTop: 3 }}>
-                {item.detail}
-              </div>
-            </motion.div>
-          ))}
+        {/* Symmetric 2x2 Grounded Cards with Authentic Result Stamp */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+            <img
+              src="assets/p5r/result-arrow.png"
+              alt="Result"
+              style={{ height: '42px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+            />
+            <img
+              src="assets/p5r/rank-max.png"
+              alt="Rank Max"
+              style={{ height: '28px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+            />
+          </div>
+          <div className="p5-highlights-grid">
+            {GROUNDED_HIGHLIGHTS.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                whileHover={{ scale: 1.04, y: -3 }}
+                style={{
+                  background: idx % 2 === 0 ? 'var(--p5-red)' : '#121218',
+                  border: '2.5px solid #FFFFFF',
+                  boxShadow: '5px 5px 0 #000',
+                  padding: '15px 16px',
+                  transform: 'skewX(-5deg)',
+                }}
+              >
+                <div className="font-mono-p5" style={{ fontSize: '0.68rem', color: 'var(--p5-gold)', fontWeight: 800 }}>
+                  ★ {item.label}
+                </div>
+                <div className="font-display" style={{ fontSize: '1.3rem', color: '#FFF', marginTop: 4 }}>
+                  {item.value}
+                </div>
+                <div className="font-mono-p5" style={{ fontSize: '0.7rem', color: '#E5E7EB', marginTop: 3 }}>
+                  {item.detail}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </motion.div>

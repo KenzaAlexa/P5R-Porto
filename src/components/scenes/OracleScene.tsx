@@ -184,7 +184,22 @@ export const OracleScene: React.FC<OracleSceneProps> = ({
       animate={{ opacity: 1, y: 0 }}
       style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}
     >
-      <RansomText text="ORACLE TERMINAL" size="lg" variant="mixed" />
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+        <RansomText text="ORACLE TERMINAL" size="lg" variant="mixed" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img
+            src="assets/p5r/listen.png"
+            alt="Listen"
+            style={{ height: '34px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+          <img
+            src="assets/p5r/leblanc-coffee.png"
+            alt="Leblanc Coffee"
+            title='Try typing "leblanc"!'
+            style={{ height: '44px', width: 'auto', filter: 'drop-shadow(2px 2px 0 #000)' }}
+          />
+        </div>
+      </div>
 
       <div className="p5-solid-card" style={{ padding: '22px' }}>
         <div
@@ -203,8 +218,9 @@ export const OracleScene: React.FC<OracleSceneProps> = ({
             <Terminal size={17} />
             <span className="font-display">ORACLE METAVERSE SHELL</span>
           </div>
-          <span className="font-mono-p5" style={{ fontSize: '0.72rem', color: 'var(--p5-gold)', fontWeight: 800, transform: 'skewX(6deg)' }}>
-            ナビ ACTIVE
+          <span className="font-mono-p5" style={{ fontSize: '0.76rem', color: 'var(--p5-gold)', fontWeight: 800, transform: 'skewX(6deg)', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <img src="assets/p5r/ps-buttons.png" alt="" style={{ height: '21px', width: 'auto' }} />
+            <span>ナビ ACTIVE</span>
           </span>
         </div>
 

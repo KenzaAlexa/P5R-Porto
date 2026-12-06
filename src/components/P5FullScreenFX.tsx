@@ -6,11 +6,28 @@ interface SlashBurst {
   x: number;
   y: number;
   angle: number;
-  word: string;
+  slashImg: string;
+  wordImg: string;
   sfx: string;
 }
 
-const COMIC_WORDS = ['HIT!', 'WEAK!', 'CRIT!', '1 MORE!', 'TECH!', 'SHOWTIME!'];
+const SLASH_SPRITES = [
+  'assets/p5r/ink-slash-1.png',
+  'assets/p5r/ink-slash-2.png',
+  'assets/p5r/ink-slash-3.png',
+];
+
+const COMIC_WORD_SPRITES = [
+  'assets/p5r/weak-yellow.png',
+  'assets/p5r/weak-red.png',
+  'assets/p5r/critical.png',
+  'assets/p5r/technical.png',
+  'assets/p5r/chance.png',
+  'assets/p5r/bonus.png',
+  'assets/p5r/shot-outline.png',
+  'assets/p5r/attack.png',
+];
+
 const MANGA_SFX = ['バキィ!', 'ゴゴゴ', 'シュッ!', 'ドゴォ!'];
 
 export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ theme }) => {
@@ -197,13 +214,14 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
       const id = Date.now() + Math.random();
-      const angle = -42 + Math.random() * 84;
-      const word = COMIC_WORDS[Math.floor(Math.random() * COMIC_WORDS.length)];
+      const angle = -35 + Math.random() * 70;
+      const slashImg = SLASH_SPRITES[Math.floor(Math.random() * SLASH_SPRITES.length)];
+      const wordImg = COMIC_WORD_SPRITES[Math.floor(Math.random() * COMIC_WORD_SPRITES.length)];
       const sfx = MANGA_SFX[Math.floor(Math.random() * MANGA_SFX.length)];
-      setSlashes((prev) => [...prev.slice(-5), { id, x: e.clientX, y: e.clientY, angle, word, sfx }]);
+      setSlashes((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY, angle, slashImg, wordImg, sfx }]);
       setTimeout(() => {
         setSlashes((prev) => prev.filter((s) => s.id !== id));
-      }, 460);
+      }, 480);
     };
     window.addEventListener('mousedown', onDown);
     return () => window.removeEventListener('mousedown', onDown);
@@ -211,7 +229,7 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
 
   return (
     <>
-      {/* LAYER 1: Ambient Particles & Vignette strictly BEHIND UI Content (z-index: 3 < .p5-game-viewport z-index: 10!) */}
+      {/* LAYER 1: Ambient Particles & Vignette strictly BEHIND UI Content */}
       <div
         style={{
           position: 'fixed',
@@ -236,7 +254,7 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
         <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0 }} />
       </div>
 
-      {/* LAYER 2: Transient Click-Impact Slashes ONLY */}
+      {/* LAYER 2: Transient Click-Impact Authentic P5R Ink Slashes & Battle Word Stickers */}
       <div
         style={{
           position: 'fixed',
@@ -251,10 +269,10 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
           {slashes.map((s) => (
             <motion.div
               key={s.id}
-              initial={{ opacity: 1, scale: 0.35 }}
-              animate={{ opacity: 0, scale: 1.45 }}
+              initial={{ opacity: 1, scale: 0.45 }}
+              animate={{ opacity: 0, scale: 1.38 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.42, ease: 'easeOut' }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
               style={{
                 position: 'fixed',
                 left: s.x,
@@ -263,62 +281,55 @@ export const P5FullScreenFX: React.FC<{ theme: 'phantom' | 'velvet' }> = ({ them
                 translateY: '-50%',
               }}
             >
-              <div
+              {/* Ink Splatter Ring */}
+              <img
+                src="assets/p5r/ink-splatter.png"
+                alt=""
                 style={{
                   position: 'absolute',
-                  left: -24,
-                  top: -24,
-                  width: 48,
-                  height: 48,
-                  borderRadius: '50%',
-                  border: '3px solid var(--p5-gold)',
-                }}
-              />
-              <div
-                style={{
-                  width: 130,
-                  height: 7,
-                  background: '#FFFFFF',
-                  boxShadow: '0 0 20px var(--p5-red), 0 0 10px var(--p5-gold)',
-                  transform: `rotate(${s.angle}deg)`,
-                  clipPath: 'polygon(0 50%, 40% 0, 100% 50%, 40% 100%)',
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 16,
-                  width: 88,
-                  height: 5,
-                  background: 'var(--p5-gold)',
-                  transform: `rotate(${s.angle + 78}deg)`,
-                  clipPath: 'polygon(0 50%, 45% 0, 100% 50%, 45% 100%)',
-                }}
-              />
-              <div
-                className="font-display"
-                style={{
-                  position: 'absolute',
+                  left: -34,
                   top: -34,
-                  left: 20,
-                  background: 'var(--p5-red)',
-                  color: 'var(--p5-gold)',
-                  border: '2px solid #000',
-                  padding: '1px 8px',
-                  fontSize: '0.84rem',
-                  transform: 'rotate(-10deg)',
-                  boxShadow: '3px 3px 0 #000',
+                  width: 68,
+                  height: 68,
+                  objectFit: 'contain',
+                  opacity: 0.85,
+                  filter: 'drop-shadow(0 0 8px var(--p5-red))',
                 }}
-              >
-                {s.word}
-              </div>
+              />
+
+              {/* Real P5R Brush Ink Slash */}
+              <img
+                src={s.slashImg}
+                alt=""
+                style={{
+                  width: 118,
+                  height: 'auto',
+                  transform: `rotate(${s.angle}deg)`,
+                  filter: 'drop-shadow(0 0 12px var(--p5-red)) drop-shadow(0 0 4px #FFF)',
+                }}
+              />
+
+              {/* Real P5R Battle Callout Sticker (WEAK!! / CRITICAL / TECHNICAL / CHANCE!! / BONUS!) */}
+              <img
+                src={s.wordImg}
+                alt=""
+                style={{
+                  position: 'absolute',
+                  top: -42,
+                  left: 14,
+                  height: 36,
+                  width: 'auto',
+                  transform: 'rotate(-9deg)',
+                  filter: 'drop-shadow(3px 3px 0 #000)',
+                }}
+              />
+
               <div
                 className="font-display"
                 style={{
                   position: 'absolute',
-                  bottom: -30,
-                  right: 10,
+                  bottom: -26,
+                  right: 6,
                   color: '#FFFFFF',
                   WebkitTextStroke: '1.5px #000',
                   fontSize: '0.88rem',

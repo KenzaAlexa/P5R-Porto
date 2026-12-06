@@ -25,21 +25,35 @@ export const PalacesScene: React.FC = () => {
       style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-        <RansomText text="TARGET PALACES" size="lg" variant="mixed" />
-        <span
-          className="font-mono-p5"
-          style={{
-            background: '#08080A',
-            color: 'var(--p5-gold)',
-            border: '2px solid #FFF',
-            padding: '6px 14px',
-            fontSize: '0.74rem',
-            fontWeight: 800,
-            transform: 'skewX(-10deg)',
-          }}
-        >
-          ★ PRODUCTION PROJECTS &amp; REPOS
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <RansomText text="TARGET PALACES" size="lg" variant="mixed" />
+          <img
+            src="assets/p5r/steal.png"
+            alt="Steal"
+            style={{ height: '36px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img
+            src="assets/p5r/item-crown.png"
+            alt="Treasure Item"
+            style={{ height: '42px', width: 'auto', filter: 'drop-shadow(2px 2px 0 #000)' }}
+          />
+          <span
+            className="font-mono-p5"
+            style={{
+              background: '#08080A',
+              color: 'var(--p5-gold)',
+              border: '2px solid #FFF',
+              padding: '6px 14px',
+              fontSize: '0.74rem',
+              fontWeight: 800,
+              transform: 'skewX(-10deg)',
+            }}
+          >
+            ★ PRODUCTION PROJECTS &amp; REPOS
+          </span>
+        </div>
       </div>
 
       <div
@@ -75,11 +89,15 @@ export const PalacesScene: React.FC = () => {
                 fontWeight: 800,
                 display: 'flex',
                 justifyContent: 'space-between',
+                alignItems: 'center',
                 transform: 'skewX(-6deg)',
               }}
             >
               <span>{project.codeName} • {project.badge}</span>
-              <span style={{ color: 'var(--p5-gold)' }}>{project.securityLevel}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--p5-gold)' }}>
+                <img src="assets/p5r/alert-bang.png" alt="!" style={{ height: '24px', width: 'auto' }} />
+                <span>{project.securityLevel}</span>
+              </span>
             </div>
 
             {/* Clean Unobstructed Thumbnail (NO badge overlapping "Indonesia Travel"!) */}
@@ -135,7 +153,7 @@ export const PalacesScene: React.FC = () => {
             </div>
 
             {/* Tech Tags */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {project.tags.map((t) => (
                 <span
                   key={t.label}
@@ -143,16 +161,17 @@ export const PalacesScene: React.FC = () => {
                   style={{
                     background: '#16161C',
                     color: 'var(--p5-gold)',
-                    padding: '4px 9px',
-                    fontSize: '0.7rem',
-                    border: '1px solid rgba(255,255,255,0.28)',
+                    padding: '5px 11px',
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    border: '1.5px solid rgba(255,255,255,0.34)',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '6px',
+                    gap: '7px',
                   }}
                 >
                   {t.logo && (
-                    <img src={t.logo} alt={t.label} width={14} height={14} style={{ objectFit: 'contain' }} />
+                    <img src={t.logo} alt={t.label} width={20} height={20} className="p5-logo-pop" />
                   )}
                   <span>{t.label}</span>
                 </span>
@@ -189,7 +208,8 @@ export const PalacesScene: React.FC = () => {
               {project.hasVideoReel ? (
                 <button onClick={openReel} className="p5-cmd-btn" style={{ flex: 1 }}>
                   <Film size={16} />
-                  <span>WATCH 4K VFX REEL ▶</span>
+                  <span>WATCH 4K VFX REEL</span>
+                  <img src="assets/p5r/check.png" alt="" style={{ height: '21px', width: 'auto' }} />
                 </button>
               ) : (
                 <a
@@ -200,6 +220,7 @@ export const PalacesScene: React.FC = () => {
                   className="p5-cmd-btn"
                   style={{ flex: 1, padding: '10px 14px', fontSize: '0.88rem' }}
                 >
+                  <img src="assets/p5r/check.png" alt="" style={{ height: '21px', width: 'auto' }} />
                   <span>LIVE PREVIEW</span>
                   <ExternalLink size={15} />
                 </a>
@@ -214,7 +235,7 @@ export const PalacesScene: React.FC = () => {
                   className="p5-cmd-btn p5-cmd-btn-black"
                   style={{ padding: '10px 14px', fontSize: '0.86rem' }}
                 >
-                  <img src="assets/icons/github.svg" alt="GitHub" width={16} height={16} className="p5-social-icon" />
+                  <img src="assets/icons/github.svg" alt="GitHub" width={20} height={20} className="p5-social-icon" />
                   <span>REPO</span>
                 </a>
               )}

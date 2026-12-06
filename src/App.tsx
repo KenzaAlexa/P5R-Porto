@@ -252,15 +252,28 @@ export const App: React.FC = () => {
                   gap: '12px',
                 }}
               >
-                <span className="font-mono-p5" style={{ fontSize: '0.78rem', color: '#E5E7EB', fontWeight: 600 }}>
-                  © 2026 ALDINO ZAHRI RAMADHAN • BACKEND &amp; VFX PORTFOLIO
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                  <img
+                    src="assets/p5r/take-your-time.png"
+                    alt="Take Your Time"
+                    style={{ height: '30px', width: 'auto', filter: 'drop-shadow(2px 2px 0 #000)' }}
+                  />
+                  <span className="font-mono-p5" style={{ fontSize: '0.78rem', color: '#E5E7EB', fontWeight: 600 }}>
+                    © 2026 ALDINO ZAHRI RAMADHAN • BACKEND &amp; VFX PORTFOLIO
+                  </span>
+                </div>
 
                 <button
                   onClick={() => switchScene(nextScene.id)}
                   className="p5-cmd-btn"
                   style={{ padding: '9px 18px', fontSize: '0.9rem' }}
                 >
+                  <img
+                    src="assets/p5r/baton-touch.png"
+                    alt="Baton Touch"
+                    className="p5-hide-sm"
+                    style={{ height: '22px', width: 'auto' }}
+                  />
                   <span>NEXT: {nextScene.label} ▸</span>
                 </button>
               </div>

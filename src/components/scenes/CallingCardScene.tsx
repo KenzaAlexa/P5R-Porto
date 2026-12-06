@@ -61,6 +61,21 @@ export const CallingCardScene: React.FC<CallingCardSceneProps> = ({
       >
         <div className="p5-halftone-dark" style={{ position: 'absolute', inset: 0, opacity: 0.25, pointerEvents: 'none' }} />
 
+        <img
+          src="assets/p5r/p5-lightning-crack.png"
+          alt=""
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '44%',
+            top: '-10%',
+            height: '120%',
+            width: 'auto',
+            opacity: 0.22,
+            pointerEvents: 'none',
+          }}
+        />
+
         <div style={{ position: 'absolute', right: -20, bottom: -20, opacity: 0.2, pointerEvents: 'none' }}>
           <PhantomThievesLogoSVG size={230} />
         </div>
@@ -76,8 +91,13 @@ export const CallingCardScene: React.FC<CallingCardSceneProps> = ({
           }}
         >
           <div>
-            <div style={{ marginBottom: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: 14 }}>
               <RansomText text="TAKE YOUR HEART" size="lg" variant="white" />
+              <img
+                src="assets/p5r/p5-never-see-it-coming.png"
+                alt="You'll Never See It Coming"
+                style={{ height: '58px', width: 'auto', filter: 'drop-shadow(4px 4px 0 #000)' }}
+              />
             </div>
 
             <h2
@@ -125,7 +145,12 @@ export const CallingCardScene: React.FC<CallingCardSceneProps> = ({
               </button>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+              <img
+                src="assets/p5r/sns.png"
+                alt="SNS"
+                style={{ height: '36px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+              />
               {PROFILE.socials.map((s) => (
                 <a
                   key={s.name}
@@ -134,9 +159,9 @@ export const CallingCardScene: React.FC<CallingCardSceneProps> = ({
                   rel="noopener noreferrer"
                   onClick={() => p5Audio.playMenuSelect()}
                   className="p5-cmd-btn p5-cmd-btn-black"
-                  style={{ padding: '9px 15px', fontSize: '0.88rem' }}
+                  style={{ padding: '10px 16px', fontSize: '0.9rem' }}
                 >
-                  <img src={s.icon} alt={s.name} width={18} height={18} className="p5-social-icon" />
+                  <img src={s.icon} alt={s.name} width={22} height={22} className="p5-social-icon" />
                   <span>{s.name}</span>
                 </a>
               ))}
@@ -198,6 +223,7 @@ export const CallingCardScene: React.FC<CallingCardSceneProps> = ({
             <button type="submit" className="p5-cmd-btn" style={{ width: '100%' }}>
               {sent ? <CheckCircle2 size={17} /> : <Send size={17} />}
               <span>{sent ? 'CALLING CARD SENT!' : 'DISPATCH CALLING CARD'}</span>
+              <img src="assets/p5r/talk.png" alt="" style={{ height: '24px', width: 'auto' }} />
             </button>
           </form>
         </div>

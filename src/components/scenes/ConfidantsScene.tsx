@@ -11,7 +11,26 @@ export const ConfidantsScene: React.FC = () => {
       animate={{ opacity: 1, y: 0 }}
       style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}
     >
-      <RansomText text="CONFIDANT RANKS" size="lg" variant="mixed" />
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+        <RansomText text="CONFIDANT RANKS" size="lg" variant="mixed" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <img
+            src="assets/p5r/heart-pink.png"
+            alt=""
+            style={{ height: '30px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+          <img
+            src="assets/p5r/rank-up.png"
+            alt="Rank Up!"
+            style={{ height: '32px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+          <img
+            src="assets/p5r/heart-cyan.png"
+            alt=""
+            style={{ height: '30px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+          />
+        </div>
+      </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
         {CONFIDANT_EXPERIENCE.map((exp, idx) => (
@@ -69,24 +88,32 @@ export const ConfidantsScene: React.FC = () => {
                     style={{
                       background: '#16161C',
                       color: '#FFF',
-                      border: '1.5px solid rgba(255,255,255,0.3)',
-                      padding: '4px 12px',
-                      fontSize: '0.72rem',
+                      border: '1.5px solid rgba(255,255,255,0.34)',
+                      padding: '5px 12px',
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '6px',
+                      gap: '7px',
                       transform: 'skewX(-6deg)',
                     }}
                   >
                     {t.logo && (
-                      <img src={t.logo} alt={t.label} width={14} height={14} style={{ objectFit: 'contain' }} />
+                      <img src={t.logo} alt={t.label} width={20} height={20} className="p5-logo-pop" />
                     )}
                     <span>{t.label}</span>
                   </span>
                 ))}
               </div>
-              <div style={{ color: 'var(--p5-gold)', fontSize: '0.95rem', letterSpacing: 2 }}>
-                {'★'.repeat(exp.rank)} <span className="font-display" style={{ color: '#FFF' }}>MAX</span>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ color: 'var(--p5-gold)', fontSize: '0.92rem', letterSpacing: 2 }}>
+                  {'★'.repeat(exp.rank)}
+                </span>
+                <img
+                  src="assets/p5r/rank-max.png"
+                  alt="RANK MAX!"
+                  style={{ height: '32px', width: 'auto', filter: 'drop-shadow(3px 3px 0 #000)' }}
+                />
               </div>
             </div>
           </motion.div>

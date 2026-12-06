@@ -28,7 +28,7 @@ export const P5GlobalSVGDefs: React.FC = () => (
   </svg>
 );
 
-/** Iconic Persona 5 Swirling Starburst Comic Wallpaper (Images 3 & 4) */
+/** Iconic Persona 5 Royal Shibuya Cityscape & Starburst Backdrop (User P5R Asset + Vector Depth) */
 export const P5StarburstWallpaper: React.FC = () => (
   <div
     aria-hidden="true"
@@ -38,46 +38,65 @@ export const P5StarburstWallpaper: React.FC = () => (
       zIndex: 0,
       pointerEvents: 'none',
       overflow: 'hidden',
-      opacity: 0.34,
+      background: '#070709',
     }}
   >
-    <svg width="100%" height="100%" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
-      <rect width="1200" height="900" fill="#070709" />
-      <g transform="translate(880, 320)">
-        {[980, 860, 740, 620, 510, 410, 320, 230, 150, 80].map((r, i) => {
-          const pts = Array.from({ length: 14 }, (_, k) => {
-            const rad = k % 2 === 0 ? r : r * 0.56;
-            const ang = (k * Math.PI) / 7 + i * 0.14;
-            return `${Math.cos(ang) * rad},${Math.sin(ang) * rad}`;
-          }).join(' ');
-          return (
-            <polygon
-              key={r}
-              points={pts}
-              fill={i % 2 === 0 ? '#18181F' : '#08080A'}
-              stroke="#272730"
-              strokeWidth="2"
-            />
-          );
-        })}
-      </g>
-      <g transform="translate(180, 740)">
-        {[460, 360, 270, 180, 100].map((r, i) => {
-          const pts = Array.from({ length: 12 }, (_, k) => {
-            const rad = k % 2 === 0 ? r : r * 0.54;
-            const ang = (k * Math.PI) / 6 - i * 0.16;
-            return `${Math.cos(ang) * rad},${Math.sin(ang) * rad}`;
-          }).join(' ');
-          return (
-            <polygon
-              key={r}
-              points={pts}
-              fill={i % 2 === 0 ? '#15151C' : '#09090C'}
-            />
-          );
-        })}
-      </g>
-    </svg>
+    {/* User's Authentic P5R Shibuya Cityscape & Starburst Wallpaper */}
+    <img
+      src="assets/p5r/p5-shibuya-wallpaper.jpg"
+      alt=""
+      className="p5-velvet-hue"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        objectPosition: 'center center',
+        opacity: 0.24,
+        filter: 'contrast(1.22) saturate(1.1)',
+      }}
+    />
+
+    {/* Subtle Halftone Screen-Tone Overlay for Crisp Manga Texture */}
+    <div
+      className="p5-halftone-dark"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        opacity: 0.38,
+      }}
+    />
+
+    {/* User's Jagged Red Lightning Crack Framing the Stage Corners */}
+    <img
+      src="assets/p5r/p5-lightning-crack.png"
+      alt=""
+      className="p5-velvet-hue"
+      style={{
+        position: 'absolute',
+        left: '-40px',
+        top: '8%',
+        height: '78vh',
+        width: 'auto',
+        opacity: 0.22,
+        transform: 'rotate(-8deg)',
+      }}
+    />
+    <img
+      src="assets/p5r/p5-lightning-crack.png"
+      alt=""
+      className="p5-velvet-hue"
+      style={{
+        position: 'absolute',
+        right: '-30px',
+        bottom: '4%',
+        height: '72vh',
+        width: 'auto',
+        opacity: 0.2,
+        transform: 'scaleX(-1) rotate(6deg)',
+      }}
+    />
   </div>
 );
 
@@ -297,16 +316,76 @@ export const P5StarBurstSVG: React.FC<{
   </svg>
 );
 
+export const P5ElementIconSVG: React.FC<{ element: string; size?: number; color?: string }> = ({
+  element,
+  size = 18,
+  color = 'currentColor',
+}) => {
+  switch (element) {
+    case 'ALMIGHTY':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <polygon
+            points="12,1 14.5,8.5 22,6 16.2,11.5 23,16 15,15.5 16.5,23 12,16.8 7.5,23 9,15.5 1,16 7.8,11.5 2,6 9.5,8.5"
+            fill={color}
+          />
+        </svg>
+      );
+    case 'ELEC':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="14,1 4,13.5 11,13.5 9,23 20,10 13,10" fill={color} />
+        </svg>
+      );
+    case 'CGI / PSY':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke={color} strokeWidth="2.4" />
+          <polygon points="12,5 18,12 12,19 6,12" fill={color} />
+        </svg>
+      );
+    case 'NUKE':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" fill={color} />
+          <path d="M12,2 A10,10 0 0,1 20.6,7 L15,10.2 A3.8,3.8 0 0,0 12,8.2 Z" fill={color} />
+          <path d="M20.6,17 A10,10 0 0,1 3.4,17 L9,13.8 A3.8,3.8 0 0,0 15,13.8 Z" fill={color} />
+          <path d="M3.4,7 A10,10 0 0,1 12,2 L12,8.2 A3.8,3.8 0 0,0 9,10.2 Z" fill={color} />
+        </svg>
+      );
+    case 'CURSE':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16.5,3 C10.5,3.5 6.5,8 7.5,14 C8.2,18.2 12.2,21 17.5,20 C13,18.2 11.2,14.5 12,10.5 C12.6,7.2 14.5,4.8 16.5,3 Z" fill={color} />
+          <polygon points="18,6 19.5,9 22.5,9.5 19.8,11.5 20.5,14.5 18,12.8 15.5,14.5 16.2,11.5 13.5,9.5 16.5,9" fill={color} />
+        </svg>
+      );
+    case 'BLESS':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="12,1 14,9 22,12 14,15 12,23 10,15 2,12 10,9" fill={color} />
+          <circle cx="12" cy="12" r="3.2" fill="#09090B" />
+        </svg>
+      );
+    default:
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9.5 9,9" fill={color} />
+        </svg>
+      );
+  }
+};
+
 export const P5ElementBadgeSVG: React.FC<{ element: string }> = ({ element }) => {
-  const colorMap: Record<string, { bg: string; fg: string; symbol: string }> = {
-    ALMIGHTY: { bg: '#FFFFFF', fg: '#09090B', symbol: '✦' },
-    ELEC: { bg: '#FFE600', fg: '#09090B', symbol: '⚡' },
-    'CGI / PSY': { bg: '#EC4899', fg: '#FFFFFF', symbol: '◈' },
-    NUKE: { bg: '#38BDF8', fg: '#09090B', symbol: '☢' },
-    CURSE: { bg: '#9333EA', fg: '#FFFFFF', symbol: '☾' },
-    BLESS: { bg: '#FDE047', fg: '#09090B', symbol: '☀' },
+  const colorMap: Record<string, { bg: string; fg: string }> = {
+    ALMIGHTY: { bg: '#FFFFFF', fg: '#09090B' },
+    ELEC: { bg: '#FFE600', fg: '#09090B' },
+    'CGI / PSY': { bg: '#EC4899', fg: '#FFFFFF' },
+    NUKE: { bg: '#38BDF8', fg: '#09090B' },
+    CURSE: { bg: '#9333EA', fg: '#FFFFFF' },
+    BLESS: { bg: '#FDE047', fg: '#09090B' },
   };
-  const cfg = colorMap[element] || { bg: '#E60012', fg: '#FFFFFF', symbol: '★' };
+  const cfg = colorMap[element] || { bg: '#E60012', fg: '#FFFFFF' };
 
   return (
     <span
@@ -314,18 +393,18 @@ export const P5ElementBadgeSVG: React.FC<{ element: string }> = ({ element }) =>
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '5px',
+        gap: '7px',
         background: cfg.bg,
         color: cfg.fg,
         border: '2.5px solid #000',
-        padding: '2px 10px',
-        fontSize: '0.78rem',
+        padding: '4px 14px',
+        fontSize: '0.94rem',
         letterSpacing: '0.08em',
         transform: 'skewX(-10deg)',
         boxShadow: '3px 3px 0 #000',
       }}
     >
-      <span>{cfg.symbol}</span>
+      <P5ElementIconSVG element={element} size={18} color={cfg.fg} />
       <span>{element}</span>
     </span>
   );
